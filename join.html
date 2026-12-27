@@ -24,6 +24,19 @@ img{width:88px;height:88px;border-radius:28%;object-fit:cover}
 .btn:hover{background:#4752c4}
 [hidden]{display:none}
 </style>
+<script>
+  (function () {
+    var link = document.querySelector('link[rel="icon"]'), img = new Image();
+    img.onload = function () {
+      var c = document.createElement("canvas"); c.width = c.height = 64;
+      var x = c.getContext("2d");
+      x.beginPath(); x.roundRect(0, 0, 64, 64, 18); x.clip();
+      x.drawImage(img, 0, 0, 64, 64);
+      link.href = c.toDataURL("image/png");
+    };
+    img.src = link.href;
+  })();
+</script>
 </head>
 <body>
 <img src="./favicon.png" alt="Unshaped logo">
@@ -31,6 +44,7 @@ img{width:88px;height:88px;border-radius:28%;object-fit:cover}
 <a class="btn" href="https://discord.gg/ajddwDNGSf" hidden>Join Server</a>
 <script>
   setTimeout(function () {
+    document.title = "? Redirecting...";
     document.querySelector(".spinner").hidden = true;
     document.querySelector(".btn").hidden = false;
   }, 3000);
