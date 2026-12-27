@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Redirecting...</title>
-<link rel="icon" href="./favicon.png">
+<link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@600&display=swap">
 <script>
   var url = "https://discord.gg/ajddwDNGSf";
@@ -16,7 +16,11 @@
 <style>.spinner{display:none}.btn[hidden]{display:inline-block}</style>
 </noscript>
 <style>
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:#313338;font:600 16px "Nunito Sans",system-ui,sans-serif}
+@font-face{font-family:"Whitney";font-weight:400;font-display:swap;src:local("Whitney Book"),url("/whitney-book.woff2") format("woff2")}
+@font-face{font-family:"Whitney";font-weight:500 600;font-display:swap;src:local("Whitney Semibold"),url("/whitney-semibold.woff2") format("woff2")}
+@font-face{font-family:"Whitney";font-weight:700 800;font-display:swap;src:local("Whitney Bold"),url("/whitney-bold.woff2") format("woff2")}
+
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:#313338;font:600 16px "Whitney","Nunito Sans",system-ui,sans-serif}
 img{width:88px;height:88px;border-radius:28%;object-fit:cover}
 .spinner{width:32px;height:32px;box-sizing:border-box;border:4px solid #4e5058;border-top-color:#5865f2;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -39,7 +43,7 @@ img{width:88px;height:88px;border-radius:28%;object-fit:cover}
 </script>
 </head>
 <body>
-<img src="./favicon.png" alt="Unshaped logo">
+<img src="/favicon.png" onerror="this.onerror=null;this.src='./favicon.png'" alt="Unshaped logo">
 <div class="spinner" role="status" aria-label="Loading"></div>
 <a class="btn" href="https://discord.gg/ajddwDNGSf" hidden>Join Server</a>
 <script>
