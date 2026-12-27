@@ -31,7 +31,7 @@ main{max-width:980px;margin:0 auto;padding:0 20px 64px}
 .card{background:#2b2d31;border-radius:14px;padding:18px;transition:transform .25s,background .25s}
 .card:hover{transform:translateY(-5px);background:#383a40}
 h4{margin:0 0 4px;color:#f2f3f5;font-size:17px}.card p{margin:0;font-size:15px}i{font-style:normal}
-.channel-icon{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;flex:none}.channel-label{display:inline-flex;align-items:center;gap:7px}.channel-label i{font-style:normal;opacity:.65;margin:0 1px}
+.channel-icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;vertical-align:-3px}
 .end{text-align:center;background:#2b2d31;border-radius:20px;padding:48px 20px;margin-top:64px}.end h2{margin:0 0 20px;font-size:30px;color:#fff}
 .js .reveal{opacity:0;translate:0 28px;transition:opacity .6s,translate .6s,transform .25s,background .25s}
 .js .reveal.in{opacity:1;translate:0 0}
@@ -89,15 +89,6 @@ h4{margin:0 0 4px;color:#f2f3f5;font-size:17px}.card p{margin:0;font-size:15px}i
 .top{border-bottom:1px solid #ffffff33}
 *{box-shadow:none!important;text-shadow:none!important}
 .hero::before{content:"";position:absolute;left:50%;top:50%;width:min(820px,100%);height:100%;translate:-50% -50%;pointer-events:none;background:radial-gradient(closest-side,#313338d9 0%,#313338b3 55%,#31333800 100%)}
-
-/* Final visual refinements */
-.glow{opacity:.055!important}
-.hero::before{background:radial-gradient(closest-side,#31333888 0%,#31333844 58%,#31333800 100%)!important}
-.hero .logo{box-shadow:0 5px 16px #0005!important}
-.top>a:first-child,.hero h1,.hero p{ text-shadow:0 2px 9px #0006!important }
-.channel-icon{width:18px;height:18px;stroke-width:2.1}
-.speaker-icon{width:18px;height:18px;stroke:#b5bac1;stroke-width:2.1;filter:drop-shadow(0 1px 2px #0006)}
-.chips span{display:inline-flex;align-items:center;gap:7px;text-shadow:0 2px 6px #0008}
 </style>
 <script>
   (function () {
@@ -114,7 +105,7 @@ h4{margin:0 0 4px;color:#f2f3f5;font-size:17px}.card p{margin:0;font-size:15px}i
 </script>
 </head>
 <body>
-<div class="chips" aria-hidden="true"><span style="left:7%;top:15%"># 📒 │ rules</span><span style="left:29%;top:20%"># 📢 │ announcements</span><span style="left:57%;top:14%"># 🗨️ │ general</span><span style="left:80%;top:23%"># 😆 │ memes</span><span style="left:13%;top:38%"># 👾 │ games</span><span style="left:42%;top:42%"># ✏️ │ art</span><span style="left:72%;top:39%"># ✅ │ polls</span><span style="left:29%;top:57%"><svg class="channel-icon speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Z"/><path d="M16 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12"/></svg> 🔊 │ general</span><span style="left:64%;top:58%"><svg class="channel-icon speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Z"/><path d="M16 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12"/></svg> 👾 │ games</span></div>
+<div class="chips" aria-hidden="true"><span style="left:3%;top:12%">📒 rules</span><span style="left:19%;top:16%">📢 announcements</span><span style="left:35%;top:12%">🛡️ staff-application</span><span style="left:51%;top:16%">💭 feedback</span><span style="left:67%;top:12%">🗨️ general</span><span style="left:83%;top:16%">🗨️ general-two</span><span style="left:3%;top:26%">😆 memes</span><span style="left:19%;top:30%">👾 games</span><span style="left:35%;top:26%">💀 cornball-competition</span><span style="left:51%;top:30%">🥀 dad-jokes</span><span style="left:67%;top:26%">🤖 roleplay-ai</span><span style="left:83%;top:30%">💎 self-promotion</span><span style="left:3%;top:40%">📽️ other-media</span><span style="left:19%;top:44%">✏️ art</span><span style="left:35%;top:40%">✅ polls</span><span style="left:51%;top:44%">🔊 general</span><span style="left:67%;top:40%">🔊 👾 games</span></div>
 <header class="top"><a href="./">Unshaped</a><a class="btn" href="./join.html">Join</a></header>
 <div class="hero">
 <div class="wrap"><img class="logo" src="./favicon.png" alt="Unshaped logo"></div>
@@ -133,21 +124,29 @@ h4{margin:0 0 4px;color:#f2f3f5;font-size:17px}.card p{margin:0;font-size:15px}i
 <main>
 <hr class="wall">
 <section><h2 class="cat">Information & More</h2><div class="grid">
-<div class="card" id="rules"><h4><span class="channel-label"><svg class="channel-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 7 21M17 3l-2 18M4 9h16M3 15h16"/></svg> 📒 <i>│</i> rules</span></h4><p>Read these first.</p></div>
-<div class="card" id="announcements"><h4><span class="channel-label"><svg class="channel-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 7 21M17 3l-2 18M4 9h16M3 15h16"/></svg> 📢 <i>│</i> announcements</span></h4><p>Server news lands here.</p></div>
+<div class="card" id="rules"><h4>📒 <i>|</i> rules</h4><p>Read these first.</p></div>
+<div class="card" id="announcements"><h4>📢 <i>|</i> announcements</h4><p>Server news lands here.</p></div>
+<div class="card" id="staff-application"><h4>🛡️ <i>|</i> staff-application</h4><p>Want to help run things? Apply here.</p></div>
+<div class="card" id="feedback"><h4>💭 <i>|</i> feedback</h4><p>Tell us what to change or add.</p></div>
 </div></section>
 <section><h2 class="cat">Text Chat</h2><div class="grid">
-<div class="card" id="general"><h4><span class="channel-label"><svg class="channel-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 7 21M17 3l-2 18M4 9h16M3 15h16"/></svg> 🗨️ <i>│</i> general</span></h4><p>The main conversation.</p></div>
+<div class="card" id="general"><h4>🗨️ <i>|</i> general</h4><p>The main conversation.</p></div>
+<div class="card" id="general-two"><h4>🗨️ <i>|</i> general-two</h4><p>A second room for when general is busy.</p></div>
 </div></section>
 <section><h2 class="cat">Entertainment & More</h2><div class="grid">
-<div class="card" id="memes"><h4><span class="channel-label"><svg class="channel-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 7 21M17 3l-2 18M4 9h16M3 15h16"/></svg> 😆 <i>│</i> memes</span></h4><p>Post your best ones.</p></div>
-<div class="card" id="games"><h4><span class="channel-label"><svg class="channel-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 7 21M17 3l-2 18M4 9h16M3 15h16"/></svg> 👾 <i>│</i> games</span></h4><p>Talk games and find people to play with.</p></div>
-<div class="card" id="art"><h4><span class="channel-label"><svg class="channel-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 7 21M17 3l-2 18M4 9h16M3 15h16"/></svg> ✏️ <i>│</i> art</span></h4><p>Share what you draw and make.</p></div>
-<div class="card" id="polls"><h4><span class="channel-label"><svg class="channel-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 7 21M17 3l-2 18M4 9h16M3 15h16"/></svg> ✅ <i>│</i> polls</span></h4><p>Vote on the important questions.</p></div>
+<div class="card" id="memes"><h4>😆 <i>|</i> memes</h4><p>Post your best ones.</p></div>
+<div class="card" id="games"><h4>👾 <i>|</i> games</h4><p>Talk games and find people to play with.</p></div>
+<div class="card" id="cornball-competition"><h4>💀 <i>|</i> cornball-competition</h4><p>Who can be the biggest cornball?</p></div>
+<div class="card" id="dad-jokes"><h4>🥀 <i>|</i> dad-jokes</h4><p>The worse, the better.</p></div>
+<div class="card" id="roleplay-ai"><h4>🤖 <i>|</i> roleplay-ai</h4><p>Start a story with AI characters.</p></div>
+<div class="card" id="self-promotion"><h4>💎 <i>|</i> self-promotion</h4><p>Show off your own stuff.</p></div>
+<div class="card" id="other-media"><h4>📽️ <i>|</i> other-media</h4><p>Videos, music and everything else.</p></div>
+<div class="card" id="art"><h4>✏️ <i>|</i> art</h4><p>Share what you draw and make.</p></div>
+<div class="card" id="polls"><h4>✅ <i>|</i> polls</h4><p>Vote on the important questions.</p></div>
 </div></section>
 <section><h2 class="cat">Voice Chat</h2><div class="grid">
-<div class="card" id="voice-general"><h4><span class="channel-label"><svg class="channel-icon speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Z"/><path d="M16 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12"/></svg> 🔊 <i>│</i> general</span></h4><p>Voice channel.</p></div>
-<div class="card" id="voice-games"><h4><span class="channel-label"><svg class="channel-icon speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Z"/><path d="M16 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12"/></svg> 👾 <i>│</i> games</span></h4><p>Voice channel.</p></div>
+<div class="card" id="voice-general"><h4>🔊 <i>|</i> general</h4><p>Voice channel.</p></div>
+<div class="card" id="voice-games"><h4>👾 <i>|</i> games</h4><p>Voice channel.</p></div>
 </div></section>
 <section class="end"><h2>Ready to jump in?</h2><a class="btn" href="./join.html">Join Server</a></section>
 </main>
@@ -180,7 +179,7 @@ h4{margin:0 0 4px;color:#f2f3f5;font-size:17px}.card p{margin:0;font-size:15px}i
       el.style.animation = "none";
       return { el: el, vx: Math.cos(a) * 20, vy: Math.sin(a) * 20, r: 0, s: i % 2 ? 0.1 : -0.1 };
     });
-    var G = 7, E = 0.68; // light gravity, and how bouncy a hit is
+    var G = 22, E = 0.85; // light gravity, and how bouncy a hit is
     function corners(t) {
       var c = Math.cos(t.r), s = Math.sin(t.r);
       return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(function (k) {
@@ -244,7 +243,7 @@ h4{margin:0 0 4px;color:#f2f3f5;font-size:17px}.card p{margin:0;font-size:15px}i
         t.x += nx * deep; t.y += ny * deep;
         impulse(t, null, average(hits), nx, ny);
         // the dashed line springs tags back up so they can float again
-        if (ny === -1 && t.vy > -25) t.vy = -(22 + Math.random() * 22);
+        if (ny === -1 && t.vy > -50) t.vy = -(60 + Math.random() * 60);
       });
     }
     window.addEventListener("scroll", function () {
@@ -267,7 +266,7 @@ h4{margin:0 0 4px;color:#f2f3f5;font-size:17px}.card p{margin:0;font-size:15px}i
           if (t.x === undefined) { t.x = t.el.offsetLeft + t.w / 2; t.y = t.el.offsetTop + t.h / 2; }
           t.vy += G * dt;
           if (Math.hypot(t.vx, t.vy) > 130) { t.vx *= Math.exp(-0.9 * dt); t.vy *= Math.exp(-0.9 * dt); }
-          t.vx += (Math.random() - 0.5) * 5 * dt;
+          t.vx += (Math.random() - 0.5) * 14 * dt;
           t.x += t.vx * dt; t.y += t.vy * dt;
           // slowly turn upright again so the names stay readable
           t.r = Math.atan2(Math.sin(t.r), Math.cos(t.r));
