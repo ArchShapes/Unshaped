@@ -12,83 +12,233 @@
 @font-face{font-family:"Whitney";font-weight:700 800;font-display:swap;src:local("Whitney Bold"),url("/whitney-bold.woff2") format("woff2")}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:#313338;color:#dbdee1;font:17px/1.5 "Whitney","Nunito Sans",system-ui,sans-serif;overflow-x:hidden}
-.top{display:flex;justify-content:space-between;align-items:center;max-width:980px;margin:0 auto;padding:16px 20px;font-weight:700}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:none;margin:0 auto;padding:16px 24px;font-weight:700;position:sticky;top:0;z-index:10;background:#313338e6;backdrop-filter:blur(8px);border-bottom:1px solid #ffffff33;animation:fade .8s ease both}
 .top a{color:#f2f3f5;text-decoration:none}
+.top .btn{padding:6px 16px;font-size:14px;border-radius:8px}
 .hero{position:relative;min-height:calc(100vh - 90px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
-.glow{position:absolute;width:420px;height:420px;max-width:90vw;border-radius:50%;background:#5865f2;filter:blur(110px);opacity:.14;animation:drift 9s ease-in-out infinite alternate;pointer-events:none}
-.hero>:not(.glow){position:relative;animation:rise .7s ease both}
-.hero .logo{width:120px;height:120px;border-radius:28%;object-fit:cover;animation:rise .7s ease both,float 4s ease-in-out .7s infinite}
-h1{font-size:clamp(3rem,11vw,6rem);line-height:1.05;margin:20px 0 8px;color:#fff;animation-delay:.1s!important}
-.hero p{max-width:30em;margin:0 0 28px;font-size:20px;animation-delay:.2s!important}
+.hero::before{content:"";position:absolute;left:50%;top:50%;width:min(820px,100%);height:100%;translate:-50% -50%;pointer-events:none;background:radial-gradient(closest-side,#313338d9 0%,#313338b3 55%,#31333800 100%)}
+.glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 45% 45% at 50% 45%,#5865f21f,transparent 100%)}
+.hero>:not(.glow){position:relative}
+.wrap{width:120px;height:120px}
+.hero .logo{width:120px;height:120px;border-radius:28%;object-fit:cover;box-shadow:0 12px 28px #00000080;animation:float 4s ease-in-out infinite;transition:opacity .6s ease,translate .6s cubic-bezier(.2,.8,.2,1)}
+.wrap.loading .logo{opacity:0;translate:0 24px}
+h1{font-size:clamp(3rem,11vw,6rem);line-height:1.05;margin:20px 0 8px;color:#fff;animation:fade .8s ease .1s both}
+.hero p{max-width:30em;margin:0 0 28px;font-size:20px;animation:fade .8s ease .2s both}
 .btn{display:inline-block;background:#5865f2;color:#fff;text-decoration:none;font-weight:700;padding:13px 30px;border-radius:10px;transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px #5865f266}
-.hero .btn{animation-delay:.3s!important;animation-fill-mode:backwards!important}
-.typing{display:flex;gap:5px;margin-top:40px}.typing b{width:9px;height:9px;border-radius:50%;background:#949ba4;animation:typing 1.4s infinite}
-.typing b:nth-child(2){animation-delay:.2s}.typing b:nth-child(3){animation-delay:.4s}
-main{max-width:980px;margin:0 auto;padding:0 20px 64px}
-.cat{font-size:28px;color:#fff;margin:56px 0 16px}
+.hero .btn{animation:fade .8s ease .3s both}
+.chips{position:absolute;inset:0 0 auto 0;height:100vh;z-index:-1;pointer-events:none;overflow:hidden}
+.chips span{position:absolute;background:#2b2d31;padding:10px 18px;border-radius:12px;font-weight:600;box-shadow:0 6px 18px #00000040}
+@media (max-width:900px){.chips{display:none}}
+main{max-width:980px;margin:0 auto;padding:0 20px 64px;opacity:0;translate:0 24px;transition:opacity .35s ease,translate .35s ease}
+main.in{opacity:1;translate:0 0}
+.wall{width:100vw;margin:0 0 0 calc(50% - 50vw);border:0;height:0;visibility:hidden}
+.cat{font-size:28px;color:#fff;margin:56px 0 16px;scroll-margin-top:72px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.card{background:#2b2d31;border-radius:14px;padding:18px;transition:transform .25s,background .25s}
+.card{background:#2b2d31;border-radius:14px;padding:18px;transition:transform .25s,background .25s;scroll-margin-top:72px}
 .card:hover{transform:translateY(-5px);background:#383a40}
 h4{margin:0 0 4px;color:#f2f3f5;font-size:17px}.card p{margin:0;font-size:15px}i{font-style:normal}
-.channel-icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;vertical-align:-3px}
 .end{text-align:center;background:#2b2d31;border-radius:20px;padding:48px 20px;margin-top:64px}.end h2{margin:0 0 20px;font-size:30px;color:#fff}
-.js main.reveal{opacity:0;translate:0 24px;transition:opacity .35s ease,translate .35s ease}
-.js main.reveal.in{opacity:1;translate:0 0}
-@keyframes rise{from{opacity:0;transform:translateY(24px)}}
 @keyframes float{50%{transform:translateY(-10px)}}
-@keyframes drift{from{transform:translate(-90px,-40px)}to{transform:translate(90px,50px) scale(1.2)}}
-@keyframes typing{0%,60%,100%{transform:scale(.8);opacity:.35}30%{transform:scale(1);opacity:1}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-.top .btn{padding:6px 16px;font-size:14px;border-radius:8px}
-.top{animation:fade 1.2s ease both}
-.hero>h1,.hero>p,.hero>.btn{animation:fade 1.2s ease both}
-.hero>h1{animation-delay:.2s!important}.hero>p{animation-delay:.7s!important}.hero>.btn{animation-delay:1.2s!important}
 @keyframes fade{from{opacity:0;transform:translateY(12px)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.hero .logo{box-shadow:0 8px 22px #0006}
-.top{max-width:none;padding:16px 24px}
-.hero>.chips{position:absolute;inset:0;pointer-events:none}
-.chips span{position:absolute;background:#2b2d31;padding:10px 18px;border-radius:12px;font-weight:600;animation:float 6s ease-in-out infinite}
-@media (max-width:900px){.hero>.chips{display:none}}
-.wrap{width:120px;height:120px}
-.hero .wrap .logo{animation:float 4s ease-in-out infinite;transition:opacity .6s}
-.wrap.loading .logo{opacity:0}
-.wrap.loading::after{content:"";position:absolute;inset:40px;border:4px solid #4e5058;border-top-color:#5865f2;border-radius:50%;animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.hero .wrap .logo,.chips span{animation:none!important}}
-.top{position:sticky;top:0;z-index:10;background:#313338e6;backdrop-filter:blur(8px)}
-.cat,.card{scroll-margin-top:72px}
-.hero>.wrap{animation:none}
-.hero .wrap .logo{transition:opacity .8s,translate .8s cubic-bezier(.2,.8,.2,1)}
-.hero .wrap.loading .logo{translate:0 32px}
-.glow{width:100%;height:100%;max-width:none;left:0;top:0;border-radius:0;filter:none;opacity:1;animation:none;background:radial-gradient(ellipse 45% 45% at 50% 45%,#5865f21f,transparent 100%)}
-@media (prefers-reduced-motion:reduce){.hero .wrap .logo{transition:none}}
-.chips span{animation:dance 5s ease-in-out infinite}
-.chips span:nth-child(even){animation-name:dance2;animation-duration:6.5s}
-.chips span:nth-child(3n){animation-duration:4.2s}
-@keyframes dance{0%,100%{transform:translate(0,0) rotate(-3deg)}25%{transform:translate(10px,-12px) rotate(3deg)}50%{transform:translate(-4px,-4px) rotate(-2deg)}75%{transform:translate(-10px,10px) rotate(4deg)}}
-@keyframes dance2{0%,100%{transform:translate(0,0) rotate(3deg)}33%{transform:translate(-12px,-8px) rotate(-4deg)}66%{transform:translate(9px,11px) rotate(2deg)}}
-@media (prefers-reduced-motion:reduce){.chips span{animation:none!important}}
-.wrap::after{content:"";position:absolute;inset:40px;border:4px solid #4e5058;border-top-color:#5865f2;border-radius:50%;opacity:0;scale:.3;animation:spin .8s linear infinite;transition:opacity .3s,scale .3s}
-.wrap.loading::after{opacity:1;scale:1}
-.hero .wrap .logo{transition:opacity .5s .3s,scale .8s .3s cubic-bezier(.3,1.5,.5,1),translate .8s .3s cubic-bezier(.3,1.5,.5,1)}
-.hero .wrap.loading .logo{opacity:0;scale:.2;translate:0 32px;transition:none}
-@media (prefers-reduced-motion:reduce){.hero .wrap .logo,.wrap::after{transition:none}}
-.wrap::after,.wrap.loading::after{content:none}
-.hero .wrap .logo{transition:opacity 1s,translate 1s cubic-bezier(.2,.8,.2,1)}
-.hero .wrap.loading .logo{opacity:0;scale:1;translate:0 90px;transition:none}
-@media (prefers-reduced-motion:reduce){.hero .wrap .logo{transition:none}}
-.hero h1,.hero p{text-shadow:0 4px 18px #0008}
-.chips{position:fixed;inset:0;z-index:-1;pointer-events:none}
-@media (max-width:900px){.chips{display:none}}
-.wall{width:100vw;margin:0 0 0 calc(50% - 50vw);border:0;height:0;visibility:hidden}
-.chips{position:absolute;inset:0 0 auto 0;height:100vh;overflow:hidden}
-.top{border-bottom:1px solid #ffffff33}
-*{box-shadow:none!important;text-shadow:none!important}
-.hero .logo{box-shadow:0 12px 28px #00000080!important}
-.hero::before{content:"";position:absolute;left:50%;top:50%;width:min(820px,100%);height:100%;translate:-50% -50%;pointer-events:none;background:radial-gradient(closest-side,#313338d9 0%,#313338b3 55%,#31333800 100%)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}main{opacity:1;translate:0 0}}
 </style>
 <script>
   (function () {
-    var link
+    var link = document.querySelector('link[rel="icon"]'), img = new Image();
+    img.onload = function () {
+      var c = document.createElement("canvas"); c.width = c.height = 64;
+      var x = c.getContext("2d");
+      x.beginPath(); x.roundRect(0, 0, 64, 64, 18); x.clip();
+      x.drawImage(img, 0, 0, 64, 64);
+      link.href = c.toDataURL("image/png");
+    };
+    img.src = link.href;
+  })();
+</script>
+</head>
+<body>
+<div class="chips" aria-hidden="true"><span style="left:6%;top:14%">📒 rules</span><span style="left:28%;top:22%">📢 announcements</span><span style="left:58%;top:14%">🗨️ general</span><span style="left:78%;top:26%">😆 memes</span><span style="left:16%;top:36%">👾 games</span><span style="left:64%;top:38%">🔊 general</span></div>
+<header class="top"><a href="./">Unshaped</a><a class="btn" href="./join.html">Join</a></header>
+<div class="hero">
+<div class="glow"></div>
+<div class="wrap"><img class="logo" src="./favicon.png" alt="Unshaped logo"></div>
+<script>
+  (function () {
+    var w = document.querySelector(".wrap"), i = w.firstElementChild;
+    w.classList.add("loading");
+    function ready() { setTimeout(function () { w.classList.remove("loading"); }, 200); }
+    if (i.complete) ready(); else i.onload = i.onerror = ready;
+  })();
+</script>
+<h1>Unshaped</h1>
+<p>A small Discord server. Few enough people that you’ll get to know the names.</p>
+<a class="btn" href="./join.html">Join Server</a>
+</div>
+<main>
+<hr class="wall">
+<section><h2 class="cat">Information & More</h2><div class="grid">
+<div class="card" id="rules"><h4>📒 <i>|</i> rules</h4><p>Read these first.</p></div>
+<div class="card" id="announcements"><h4>📢 <i>|</i> announcements</h4><p>Server news lands here.</p></div>
+<div class="card" id="staff-application"><h4>🛡️ <i>|</i> staff-application</h4><p>Want to help run things? Apply here.</p></div>
+<div class="card" id="feedback"><h4>💭 <i>|</i> feedback</h4><p>Tell us what to change or add.</p></div>
+</div></section>
+<section><h2 class="cat">Text Chat</h2><div class="grid">
+<div class="card" id="general"><h4>🗨️ <i>|</i> general</h4><p>The main conversation.</p></div>
+<div class="card" id="general-two"><h4>🗨️ <i>|</i> general-two</h4><p>A second room for when general is busy.</p></div>
+</div></section>
+<section><h2 class="cat">Entertainment & More</h2><div class="grid">
+<div class="card" id="memes"><h4>😆 <i>|</i> memes</h4><p>Post your best ones.</p></div>
+<div class="card" id="games"><h4>👾 <i>|</i> games</h4><p>Talk games and find people to play with.</p></div>
+<div class="card" id="cornball-competition"><h4>💀 <i>|</i> cornball-competition</h4><p>Who can be the biggest cornball?</p></div>
+<div class="card" id="dad-jokes"><h4>🥀 <i>|</i> dad-jokes</h4><p>The worse, the better.</p></div>
+<div class="card" id="roleplay-ai"><h4>🤖 <i>|</i> roleplay-ai</h4><p>Start a story with AI characters.</p></div>
+<div class="card" id="self-promotion"><h4>💎 <i>|</i> self-promotion</h4><p>Show off your own stuff.</p></div>
+<div class="card" id="other-media"><h4>📽️ <i>|</i> other-media</h4><p>Videos, music and everything else.</p></div>
+<div class="card" id="art"><h4>✏️ <i>|</i> art</h4><p>Share what you draw and make.</p></div>
+<div class="card" id="polls"><h4>✅ <i>|</i> polls</h4><p>Vote on the important questions.</p></div>
+</div></section>
+<section><h2 class="cat">Voice Chat</h2><div class="grid">
+<div class="card" id="voice-general"><h4>🔊 <i>|</i> general</h4><p>Voice channel.</p></div>
+<div class="card" id="voice-games"><h4>👾 <i>|</i> games</h4><p>Voice channel.</p></div>
+</div></section>
+<section class="end"><h2>Ready to jump in?</h2><a class="btn" href="./join.html">Join Server</a></section>
+</main>
+<script>
+  (function () {
+    var main = document.querySelector("main");
+    if (!main) return;
+    function show() { main.classList.add("in"); }
+    if (!("IntersectionObserver" in window)) { show(); return; }
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) {
+        show();
+        io.disconnect();
+      }
+    }, { threshold: 0.01 });
+    io.observe(main);
+    window.addEventListener("scroll", function onScroll() {
+      if (window.scrollY > 0) {
+        show();
+        window.removeEventListener("scroll", onScroll);
+      }
+    }, { passive: true });
+  })();
+</script>
+<script>
+  (function () {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = document.querySelector(".chips"), bar = document.querySelector(".top"), wall = document.querySelector(".wall");
+    if (!box || !bar || !wall || !box.children.length) return;
+    var lastY = window.scrollY, last = 0, W, H, top;
+    var tags = Array.prototype.map.call(box.children, function (el, i) {
+      var a = 0.7 + i * 1.9;
+      return { el: el, vx: Math.cos(a) * 20, vy: Math.sin(a) * 20, r: 0, s: i % 2 ? 0.1 : -0.1 };
+    });
+    var G = 0, E = 0.5;
+    function corners(t) {
+      var c = Math.cos(t.r), s = Math.sin(t.r);
+      return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(function (k) {
+        var x = k[0] * t.w / 2, y = k[1] * t.h / 2;
+        return [t.x + x * c - y * s, t.y + x * s + y * c];
+      });
+    }
+    function inside(p, t) {
+      var c = Math.cos(t.r), s = Math.sin(t.r), dx = p[0] - t.x, dy = p[1] - t.y;
+      return Math.abs(dx * c + dy * s) <= t.w / 2 + 0.5 && Math.abs(dy * c - dx * s) <= t.h / 2 + 0.5;
+    }
+    function impulse(a, b, p, nx, ny) {
+      var ax = p[0] - a.x, ay = p[1] - a.y, an = ax * ny - ay * nx;
+      var vx = a.vx - a.s * ay, vy = a.vy + a.s * ax, k = 1 + an * an * a.ii;
+      if (b) {
+        var bx = p[0] - b.x, by = p[1] - b.y, bn = bx * ny - by * nx;
+        vx -= b.vx - b.s * by; vy -= b.vy + b.s * bx;
+        k += 1 + bn * bn * b.ii;
+      }
+      var closing = vx * nx + vy * ny;
+      if (closing >= 0) return;
+      var j = -(1 + E) * closing / k;
+      a.vx += j * nx; a.vy += j * ny; a.s += an * j * a.ii;
+      if (b) { b.vx -= j * nx; b.vy -= j * ny; b.s -= bn * j * b.ii; }
+    }
+    function average(points) {
+      return points.reduce(function (m, p) { return [m[0] + p[0] / points.length, m[1] + p[1] / points.length]; }, [0, 0]);
+    }
+    function collide(a, b) {
+      if (Math.hypot(a.x - b.x, a.y - b.y) > (Math.hypot(a.w, a.h) + Math.hypot(b.w, b.h)) / 2) return;
+      var ca = corners(a), cb = corners(b), best = Infinity, nx, ny;
+      var angles = [a.r, a.r + Math.PI / 2, b.r, b.r + Math.PI / 2];
+      for (var i = 0; i < 4; i++) {
+        var x = Math.cos(angles[i]), y = Math.sin(angles[i]);
+        var pa = ca.map(function (p) { return p[0] * x + p[1] * y; });
+        var pb = cb.map(function (p) { return p[0] * x + p[1] * y; });
+        var o = Math.min(Math.max.apply(null, pa), Math.max.apply(null, pb)) - Math.max(Math.min.apply(null, pa), Math.min.apply(null, pb));
+        if (o <= 0) return;
+        if (o < best) {
+          var d = (a.x - b.x) * x + (a.y - b.y) * y < 0 ? -1 : 1;
+          best = o; nx = x * d; ny = y * d;
+        }
+      }
+      var hits = ca.filter(function (p) { return inside(p, b); }).concat(cb.filter(function (p) { return inside(p, a); }));
+      var at = hits.length ? average(hits) : [(a.x + b.x) / 2, (a.y + b.y) / 2];
+      a.x += nx * best / 2; a.y += ny * best / 2;
+      b.x -= nx * best / 2; b.y -= ny * best / 2;
+      impulse(a, b, at, nx, ny);
+    }
+    function walls(t) {
+      [[1, 0, 0], [-1, 0, -W], [0, 1, top], [0, -1, -H]].forEach(function (side) {
+        var nx = side[0], ny = side[1], deep = 0, hits = [];
+        corners(t).forEach(function (p) {
+          var d = side[2] - (p[0] * nx + p[1] * ny);
+          if (d > deep + 0.5) { deep = d; hits = [p]; }
+          else if (d > 0 && d >= deep - 0.5) { deep = Math.max(deep, d); hits.push(p); }
+        });
+        if (!hits.length) return;
+        t.x += nx * deep; t.y += ny * deep;
+        impulse(t, null, average(hits), nx, ny);
+      });
+    }
+    window.addEventListener("scroll", function () {
+      var d = window.scrollY - lastY; lastY = window.scrollY;
+      tags.forEach(function (t) {
+        t.vy = Math.max(-200, t.vy - Math.abs(d) * (0.4 + Math.random() * 0.4));
+        t.vx = Math.max(-200, Math.min(200, t.vx + (Math.random() - 0.5) * Math.min(Math.abs(d), 80)));
+        t.s += (Math.random() - 0.5) * Math.min(Math.abs(d), 60) / 60;
+      });
+    }, { passive: true });
+    function frame(now) {
+      var dt = Math.min((now - last || 16) / 1000, 0.03); last = now;
+      box.style.height = Math.max(window.innerHeight, wall.getBoundingClientRect().top + window.scrollY) + "px";
+      W = box.clientWidth; H = box.clientHeight; top = bar.offsetHeight;
+      if (tags[0].el.offsetWidth) {
+        tags.forEach(function (t) {
+          t.w = t.el.offsetWidth; t.h = t.el.offsetHeight;
+          t.ii = 12 / (t.w * t.w + t.h * t.h);
+          if (t.x === undefined) { t.x = t.el.offsetLeft + t.w / 2; t.y = t.el.offsetTop + t.h / 2; }
+          t.vy += G * dt;
+          if (Math.hypot(t.vx, t.vy) > 130) { t.vx *= Math.exp(-0.9 * dt); t.vy *= Math.exp(-0.9 * dt); }
+          t.vx += (Math.random() - 0.5) * 14 * dt;
+          t.x += t.vx * dt; t.y += t.vy * dt;
+          t.r = Math.atan2(Math.sin(t.r), Math.cos(t.r));
+          t.s = Math.max(-3, Math.min(3, t.s - t.r * 0.6 * dt)) * Math.exp(-0.5 * dt);
+          t.r += t.s * dt;
+        });
+        for (var n = 0; n < 8; n++) {
+          for (var i = 0; i < tags.length; i++)
+            for (var j = i + 1; j < tags.length; j++) collide(tags[i], tags[j]);
+          tags.forEach(walls);
+        }
+        tags.forEach(function (t) {
+          t.el.style.left = (t.x - t.w / 2) + "px";
+          t.el.style.top = (t.y - t.h / 2) + "px";
+          t.el.style.rotate = t.r + "rad";
+        });
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+</script>
+</body>
+</html>
+```[cite: 1]
