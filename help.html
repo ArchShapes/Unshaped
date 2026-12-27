@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Server Rules Explained</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap">
+
+<style>
+@font-face {
+    font-family: "Whitney";
+    src: local("Whitney Book");
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: "Whitney";
+    src: local("Whitney Semibold");
+    font-weight: 500 600;
+}
+
+@font-face {
+    font-family: "Whitney";
+    src: local("Whitney Bold");
+    font-weight: 700 800;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #313338;
+    --card: #232428;
+    --text: #dbdee1;
+    --heading: #f2f3f5;
+    --muted: #b5bac1;
+    --border: #41434a;
+    --surface: #2b2d31;
+    --hover: #383a40;
+    --accent: #5865f2;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Whitney", "Nunito Sans", sans-serif;
+}
+
+.container {
+    width: 100%;
+    max-width: 520px;
+    padding: 34px;
+    background: var(--card);
+    border-radius: 14px;
+}
+
+.top {
+    margin-bottom: 8px;
+}
+
+h2 {
+    margin: 0;
+    color: var(--heading);
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.subtitle {
+    margin: 9px 0 25px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* Dropdown */
+
+.dropdown {
+    position: relative;
+    width: 100%;
+}
+
+.dropdown-trigger {
+    position: relative;
+    width: 100%;
+    padding: 14px 40px 14px 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    text-align: left;
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: border-color .2s;
+}
+
+.dropdown-trigger:hover,
+.dropdown.open .dropdown-trigger {
+    border-color: var(--accent);
+}
+
+.arrow {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-right: 1.5px solid var(--muted);
+    border-bottom: 1.5px solid var(--muted);
+    transform: translateY(-70%) rotate(45deg);
+    transition: transform .2s;
+}
+
+.dropdown.open .arrow {
+    transform: translateY(-25%) rotate(225deg);
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 7px);
+    left: 0;
+    z-index: 10;
+    width: 100%;
+    max-height: 210px;
+    overflow-y: auto;
+    padding: 5px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+}
+
+.dropdown.open .dropdown-menu {
+    display: block;
+    animation: appear .15s ease;
+}
+
+.dropdown-menu::-webkit-scrollbar {
+    width: 5px;
+}
+
+.dropdown-menu::-webkit-scrollbar-thumb {
+    background: #4e5058;
+    border-radius: 10px;
+}
+
+.dropdown-option {
+    padding: 11px;
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 15px;
+    cursor: pointer;
+    transition: background .15s, color .15s;
+}
+
+.dropdown-option:hover,
+.dropdown-option.selected {
+    background: var(--hover);
+}
+
+.dropdown-option.selected {
+    color: #8b96ff;
+}
+
+/* Explanation */
+
+.explanation {
+    display: none;
+    margin-top: 22px;
+    padding: 20px;
+    border-radius: 10px;
+    background: var(--surface);
+    animation: appear .2s ease;
+}
+
+.explanation h3 {
+    margin: 0 0 9px;
+    color: var(--heading);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.explanation p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 25px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="top">
+        <h2>Which rule did you not understand?</h2>
+    </div>
+
+    <p class="subtitle">Select a rule below to learn more about it.</p>
+
+    <div class="dropdown" id="dropdown">
+        <button class="dropdown-trigger" id="dropdownTrigger" aria-expanded="false">
+            <span id="selectedText">Choose a rule...</span>
+            <span class="arrow"></span>
+        </button>
+
+        <div class="dropdown-menu" id="dropdownMenu">
+            <div class="dropdown-option" data-value="1">1. Be kind</div>
+            <div class="dropdown-option" data-value="2">2. Keep it clean</div>
+            <div class="dropdown-option" data-value="3">3. Don't spam</div>
+            <div class="dropdown-option" data-value="4">4. Stay safe</div>
+            <div class="dropdown-option" data-value="5">5. Use the right channels</div>
+            <div class="dropdown-option" data-value="6">6. Follow Discord's rules</div>
+            <div class="dropdown-option" data-value="7">7. Ask for help</div>
+        </div>
+    </div>
+
+    <div class="explanation" id="explanation">
+        <h3 id="ruleTitle"></h3>
+        <p id="ruleDescription"></p>
+    </div>
+</div>
+
+<script>
+const rules = {
+    1: {
+        title: "Be kind",
+        description: "You should treat everyone in the server with respect. Don't bully, insult, harass or make fun of other members. Even if you're joking, stop when someone tells you they're uncomfortable. Remember that everyone deserves to feel welcome here."
+    },
+    2: {
+        title: "Keep it clean",
+        description: "You must keep your messages, profile, username, avatar and shared links appropriate for everyone. Don't send swear words, adult content, disturbing images or anything that could make other members uncomfortable."
+    },
+    3: {
+        title: "Don't spam",
+        description: "You shouldn't send the same message repeatedly, flood channels with unnecessary messages or ping multiple people without a good reason. If you want to advertise or promote something, ask a staff member for permission first."
+    },
+    4: {
+        title: "Stay safe",
+        description: "You should never share private information, such as your home address, phone number, passwords or personal documents. You must also respect other people's privacy. Don't ask for, expose or distribute someone else's personal information."
+    },
+    5: {
+        title: "Use the right channels",
+        description: "You should send messages in channels that match their intended purpose. Before posting, check the channel name and description so you know what belongs there. This keeps conversations organized and makes the server easier for everyone to use."
+    },
+    6: {
+        title: "Follow Discord's rules",
+        description: "By joining this server, you must also follow Discord's Terms of Service and Community Guidelines. These rules apply to everyone on Discord, not just this server. You are responsible for making sure your actions follow them."
+    },
+    7: {
+        title: "Ask for help",
+        description: "If another member makes you uncomfortable, you notice something inappropriate or you're unsure what to do, you can contact a staff member at any time. You don't have to handle everything yourself. When staff make a decision, you should respect it and follow their instructions."
+    }
+};
+
+const dropdown = document.getElementById("dropdown");
+const trigger = document.getElementById("dropdownTrigger");
+
+trigger.addEventListener("click", () => {
+    const open = dropdown.classList.toggle("open");
+    trigger.setAttribute("aria-expanded", open);
+});
+
+document.querySelectorAll(".dropdown-option").forEach(option => {
+    option.addEventListener("click", () => {
+        const value = option.dataset.value;
+
+        document.getElementById("selectedText").textContent =
+            option.textContent;
+
+        document.querySelectorAll(".dropdown-option").forEach(item => {
+            item.classList.remove("selected");
+        });
+
+        option.classList.add("selected");
+
+        document.getElementById("ruleTitle").textContent =
+            rules[value].title;
+
+        document.getElementById("ruleDescription").textContent =
+            rules[value].description;
+
+        document.getElementById("explanation").style.display = "block";
+
+        dropdown.classList.remove("open");
+        trigger.setAttribute("aria-expanded", "false");
+    });
+});
+
+document.addEventListener("click", event => {
+    if (!dropdown.contains(event.target)) {
+        dropdown.classList.remove("open");
+        trigger.setAttribute("aria-expanded", "false");
+    }
+});
+</script>
+
+</body>
+</html>
