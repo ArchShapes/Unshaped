@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Server Rules Explained</title>
+<link rel="icon" type="image/png" href="favicon.png">
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap">
 
@@ -53,18 +53,119 @@ body {
     background: var(--bg);
     color: var(--text);
     font-family: "Whitney", "Nunito Sans", sans-serif;
+    overflow-x: hidden;
 }
 
+/* Floating question marks */
+
+.background-questions {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.question {
+    position: absolute;
+    color: #ffffff;
+    opacity: 0.055;
+    font-weight: 700;
+    user-select: none;
+    animation: float linear infinite;
+}
+
+.question:nth-child(1) {
+    left: 8%;
+    top: 15%;
+    font-size: 35px;
+    animation-duration: 55s;
+}
+
+.question:nth-child(2) {
+    left: 23%;
+    top: 75%;
+    font-size: 24px;
+    animation-duration: 68s;
+    animation-delay: -20s;
+}
+
+.question:nth-child(3) {
+    left: 42%;
+    top: 30%;
+    font-size: 45px;
+    animation-duration: 62s;
+    animation-delay: -35s;
+}
+
+.question:nth-child(4) {
+    left: 61%;
+    top: 82%;
+    font-size: 30px;
+    animation-duration: 72s;
+    animation-delay: -15s;
+}
+
+.question:nth-child(5) {
+    left: 78%;
+    top: 20%;
+    font-size: 38px;
+    animation-duration: 59s;
+    animation-delay: -40s;
+}
+
+.question:nth-child(6) {
+    left: 91%;
+    top: 60%;
+    font-size: 26px;
+    animation-duration: 65s;
+    animation-delay: -25s;
+}
+
+.question:nth-child(7) {
+    left: 34%;
+    top: 48%;
+    font-size: 20px;
+    animation-duration: 75s;
+    animation-delay: -50s;
+}
+
+.question:nth-child(8) {
+    left: 70%;
+    top: 45%;
+    font-size: 22px;
+    animation-duration: 70s;
+    animation-delay: -30s;
+}
+
+@keyframes float {
+    0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    25% {
+        transform: translate3d(25px, -35px, 0) rotate(8deg);
+    }
+    50% {
+        transform: translate3d(-15px, -65px, 0) rotate(-6deg);
+    }
+    75% {
+        transform: translate3d(-30px, -30px, 0) rotate(5deg);
+    }
+    100% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+}
+
+/* Main content */
+
 .container {
+    position: relative;
+    z-index: 1;
     width: 100%;
     max-width: 520px;
     padding: 34px;
     background: var(--card);
     border-radius: 14px;
-}
-
-.top {
-    margin-bottom: 8px;
 }
 
 h2 {
@@ -171,6 +272,63 @@ h2 {
     color: #8b96ff;
 }
 
+.analyze-button {
+    display: inline-block;
+    width: 100%;
+    margin-top: 14px;
+    padding: 13px 30px;
+    border: none;
+    border-radius: 10px;
+    background: #5865f2;
+    color: #fff;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .2s, background .2s;
+}
+
+.analyze-button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    background: #4752c4;
+}
+
+.analyze-button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.analyze-button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* Loading spinner */
+
+.loading {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    gap: 11px;
+    margin-top: 24px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.spinner {
+    width: 19px;
+    height: 19px;
+    border: 2px solid #454752;
+    border-top-color: #8b96ff;
+    border-radius: 50%;
+    animation: spin .75s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
 /* Explanation */
 
 .explanation {
@@ -179,7 +337,6 @@ h2 {
     padding: 20px;
     border-radius: 10px;
     background: var(--surface);
-    animation: appear .2s ease;
 }
 
 .explanation h3 {
@@ -196,6 +353,25 @@ h2 {
     line-height: 1.7;
 }
 
+.contact-owner {
+    display: none;
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.contact-owner.show {
+    display: block;
+    animation: appear .25s ease;
+}
+
+.contact-owner strong {
+    color: var(--text);
+    font-weight: 700;
+}
+
 @keyframes appear {
     from {
         opacity: 0;
@@ -207,7 +383,12 @@ h2 {
     }
 }
 
-@media (max-width: 480px) {
+.explanation.show {
+    display: block;
+    animation: appear .25s ease;
+}
+
+@media(max-width: 480px) {
     .container {
         padding: 25px;
     }
@@ -217,7 +398,7 @@ h2 {
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media(prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation: none !important;
         transition: none !important;
@@ -228,11 +409,20 @@ h2 {
 
 <body>
 
-<div class="container">
-    <div class="top">
-        <h2>Which rule did you not understand?</h2>
-    </div>
+<div class="background-questions" aria-hidden="true">
+    <span class="question">?</span>
+    <span class="question">?</span>
+    <span class="question">?</span>
+    <span class="question">?</span>
+    <span class="question">?</span>
+    <span class="question">?</span>
+    <span class="question">?</span>
+    <span class="question">?</span>
+</div>
 
+<div class="container">
+
+    <h2>Which rule did you not understand?</h2>
     <p class="subtitle">Select a rule below to learn more about it.</p>
 
     <div class="dropdown" id="dropdown">
@@ -252,46 +442,128 @@ h2 {
         </div>
     </div>
 
+    <button class="analyze-button" id="analyzeButton" disabled>
+        Analyze
+    </button>
+
+    <div class="loading" id="loading">
+        <span class="spinner"></span>
+        <span>Analyzing rule...</span>
+    </div>
+
     <div class="explanation" id="explanation">
         <h3 id="ruleTitle"></h3>
         <p id="ruleDescription"></p>
     </div>
+
+    <p class="contact-owner" id="contactOwner">Still didn't understand? Ask the server owner <strong>@archshapes</strong></p>
+
 </div>
 
 <script>
 const rules = {
     1: {
         title: "Be kind",
-        description: "You should treat everyone in the server with respect. Don't bully, insult, harass or make fun of other members. Even if you're joking, stop when someone tells you they're uncomfortable. Remember that everyone deserves to feel welcome here."
+        descriptions: [
+            "Treat every member with basic respect, whether you know them or not. Do not bully, insult, harass, threaten, or deliberately embarrass someone. Disagreements are allowed, but keep them about the topic instead of attacking the person.",
+            "This rule covers the way you speak to people in messages, replies, voice chats, and anywhere else in the server. Name-calling, targeted jokes, repeated teasing, and hostile comments are not okay. If someone tells you to stop, stop rather than arguing that you were only joking.",
+            "You can joke around and have different opinions, but everyone should be comfortable taking part. Do not single someone out, mock them, gang up on them, or keep bothering them after they have asked you to stop. Intent does not erase the effect your words have on others.",
+            "Examples of breaking this rule include insulting a member, making fun of someone's mistakes, repeatedly provoking them, or encouraging others to target them. A friendly disagreement is fine; personal attacks and harassment are not.",
+            "Think before you send a message: would it contribute to the conversation, or is it mainly meant to hurt or embarrass someone? Keep criticism respectful and relevant. If a member says a comment crossed a line, respect that boundary and move on.",
+            "Respect applies to everyone, including new members, regulars, and staff. Do not use someone's lack of experience, opinions, interests, or mistakes as a reason to bully them. Make room for others to participate without being mocked.",
+            "Being kind does not mean you must agree with everyone. It means you communicate without insults, intimidation, or harassment. If a conversation becomes heated, step away or ask staff for help instead of escalating it.",
+            "Do not disguise harmful behavior as sarcasm, trolling, or banter. If the other person is uncomfortable, the right response is to stop. Keep jokes mutual, avoid personal attacks, and help make the server welcoming."
+        ]
     },
     2: {
         title: "Keep it clean",
-        description: "You must keep your messages, profile, username, avatar and shared links appropriate for everyone. Don't send swear words, adult content, disturbing images or anything that could make other members uncomfortable."
+        descriptions: [
+            "Keep everything you share suitable for this community. This includes messages, images, videos, links, usernames, nicknames, avatars, and profile details. Do not post profanity, adult or explicit material, or disturbing content.",
+            "The rule applies to your profile as well as your messages. A username, avatar, status, link, or uploaded image can be seen by other members, so keep those appropriate too. Do not use your profile to display content that would not be allowed in chat.",
+            "Before posting text or media, check that it is appropriate for the server. Do not share explicit material, upsetting imagery, or content intended to shock or offend people. If a link leads to unsuitable content, do not post it here just because the content is hosted somewhere else.",
+            "Keep conversations and shared media clean. This means avoiding swearing, sexual or adult content, graphic or disturbing pictures, and other material that makes the server unsuitable for its members. When unsure, choose not to post it or ask staff first.",
+            "A message is not the only thing that can break this rule. Profile pictures, banners, nicknames, custom statuses, attachments, and external links all count. Make sure the content connected to your account follows the same standard as what you type.",
+            "Do not try to get around the rule by spelling words differently, hiding content in an image, or using a shortened link. If the purpose or result is still to share inappropriate material, it is still against the rule.",
+            "Keep the server comfortable for its intended audience. Avoid explicit jokes, inappropriate images, offensive usernames, and links to unsuitable pages. If you would not show the content in a general community space, do not post it here.",
+            "When sharing something from another website, check what the link or preview contains first. You are responsible for what you bring into the server, including media and profile content. If it is adult, explicit, or disturbing, keep it off the server."
+        ]
     },
     3: {
         title: "Don't spam",
-        description: "You shouldn't send the same message repeatedly, flood channels with unnecessary messages or ping multiple people without a good reason. If you want to advertise or promote something, ask a staff member for permission first."
+        descriptions: [
+            "Do not flood a channel with repeated messages, copy and paste the same thing over and over, or send lots of unnecessary messages in a short time. Give conversations room to breathe so other members can read and respond.",
+            "Avoid unnecessary pings, especially mass mentions that notify many people at once. Only mention someone when you have a real reason to get their attention. Do not ping members repeatedly just to make them respond.",
+            "Promotion and advertising need staff permission first. Do not post server invites, social links, products, channels, or other promotional material without asking a staff member. Having a place to share links does not automatically mean advertising is allowed.",
+            "Keep messages readable. Instead of splitting one thought into a long stream of separate messages, send it together when practical. Do not flood chat with repeated characters, unrelated images, or messages that interrupt everyone else's conversation.",
+            "Spam is not limited to text. Repeated stickers, images, GIFs, sound clips, reactions, and unnecessary mentions can also disrupt a channel. Use these features in moderation and stop if staff ask you to.",
+            "A quick follow-up or an active conversation is not automatically spam. The problem is flooding channels, repeating content, or using pings to bother people. Consider whether each message adds something before sending it.",
+            "Do not advertise through private messages to server members either if you are using the community to reach people without permission. Ask staff before promoting anything, and respect their answer.",
+            "If you need to share several related details, organize them into one clear message where possible. Avoid posting the same announcement in multiple channels or repeatedly bumping your own message. Keep pings relevant and limited."
+        ]
     },
     4: {
         title: "Stay safe",
-        description: "You should never share private information, such as your home address, phone number, passwords or personal documents. You must also respect other people's privacy. Don't ask for, expose or distribute someone else's personal information."
+        descriptions: [
+            "Protect your privacy. Do not share sensitive information such as your home address, phone number, passwords, school or workplace details, private documents, or account recovery information. You do not need to reveal these details to be part of the server.",
+            "Respect other people's privacy as carefully as your own. Do not ask members to reveal personal details, publish information they shared privately, or repost their photos, messages, or identifying details without permission.",
+            "Never share passwords, verification codes, login links, or other information that could let someone access your accounts. Staff should not need your password. If someone asks you for it, do not provide it and tell a trusted staff member.",
+            "Be careful with links, files, and requests from people you do not know. Do not open suspicious downloads or give strangers personal information. If something seems unusual or someone pressures you, stop interacting and contact staff.",
+            "Do not expose another member's identity or private details to win an argument, make a joke, or get attention. Sharing someone's address, contact information, private conversation, or other identifying information can put them at risk.",
+            "You are allowed to keep personal details to yourself. If another member keeps asking where you live, how to contact you, or for private photos or documents, you can refuse and report the situation to staff.",
+            "Think carefully before posting screenshots. Check that they do not reveal private messages, email addresses, phone numbers, account details, or information about someone who did not agree to share it publicly.",
+            "If you accidentally share something private, remove it if possible and contact staff for help. Do not spread the information further. The safest approach is to keep sensitive details out of public channels from the beginning."
+        ]
     },
     5: {
         title: "Use the right channels",
-        description: "You should send messages in channels that match their intended purpose. Before posting, check the channel name and description so you know what belongs there. This keeps conversations organized and makes the server easier for everyone to use."
+        descriptions: [
+            "Every channel has a purpose. Read its name and description before posting, then choose the space that matches your message. This keeps conversations organized and helps members find information without searching through unrelated chat.",
+            "For example, server updates belong in announcements, general conversation belongs in general, and game-related discussion belongs in games. Use each channel for its stated topic rather than posting everything wherever you happen to be.",
+            "Channel descriptions explain what should be posted there. Take a moment to check them, especially when you are new or using a channel for the first time. If you are unsure where a message belongs, ask a staff member.",
+            "Do not use announcement or information channels for unrelated conversations. Keep questions, media, suggestions, and topic-specific discussions in the channels intended for them. That makes important posts easier for everyone to find.",
+            "Posting in the right place helps prevent conversations from getting buried. A meme, artwork, poll response, and game discussion may each have a more suitable channel. Match the content to the channel instead of filling the main chat with everything.",
+            "Before sending a message, check both the channel name and its description. A channel name may be short, but the description can explain exactly what belongs there or whether the channel is meant for a particular type of post.",
+            "If your message does not fit the current channel, move it to the appropriate one. Do not repeatedly post the same thing in several channels to get attention. Choose the best place once and keep the discussion there.",
+            "Voice channels also have their own purpose. Join the one that matches what you want to do, and use the text channels for written discussions. If you cannot tell which channel is right, ask instead of guessing."
+        ]
     },
     6: {
         title: "Follow Discord's rules",
-        description: "By joining this server, you must also follow Discord's Terms of Service and Community Guidelines. These rules apply to everyone on Discord, not just this server. You are responsible for making sure your actions follow them."
+        descriptions: [
+            "The server's rules are not the only rules you need to follow. You must also follow Discord's Terms of Service and Community Guidelines whenever you use the platform. Those policies apply here just as they do everywhere else on Discord.",
+            "Discord sets platform-wide requirements for accounts, content, and behavior. This server cannot give permission to ignore those requirements. Something is not allowed simply because it happens in a private server or because another member says it is fine.",
+            "There are two layers of rules: the rules for this community and Discord's own policies. You are expected to follow both. If a behavior violates Discord's Terms of Service or Community Guidelines, it is not permitted here either.",
+            "The Terms of Service describe the conditions for using Discord, while the Community Guidelines explain what kinds of behavior and content are prohibited. You should read the current versions on Discord's official website if you need the full details.",
+            "Do not use this server to arrange, encourage, or share content that violates Discord's platform policies. Server membership does not protect an account from Discord moderation or make prohibited activity acceptable.",
+            "This rule applies to every member, regardless of role or how long they have been here. Being a moderator, owner, supporter, or long-time member does not exempt anyone from Discord's platform-wide requirements.",
+            "If you are unsure whether something is allowed on Discord, check the official Terms of Service and Community Guidelines rather than relying only on what another user says. The server rules work alongside those policies, not instead of them.",
+            "Following the community rules is not enough if your actions still break Discord's rules. Use the platform responsibly, respect its policies, and remember that Discord's requirements apply across all servers and direct messages."
+        ]
     },
     7: {
         title: "Ask for help",
-        description: "If another member makes you uncomfortable, you notice something inappropriate or you're unsure what to do, you can contact a staff member at any time. You don't have to handle everything yourself. When staff make a decision, you should respect it and follow their instructions."
+        descriptions: [
+            "If someone makes you uncomfortable, you see a possible rule violation, or you do not know what to do, contact a staff member. Explain what happened clearly and include relevant context. You do not need to handle a difficult situation alone.",
+            "Staff members can help explain rules, review problems, and guide you toward the right next step. Reach out when you have a question or concern instead of escalating the situation with the other member.",
+            "If you report an issue, share the details staff need to understand it, such as where it happened and which rule may be involved. Avoid starting a public argument or encouraging others to pile onto the situation.",
+            "You can ask staff for clarification if a rule is confusing or you are unsure whether something is allowed. Asking a question is better than guessing and accidentally causing a problem.",
+            "When staff review a situation and give you instructions, cooperate and follow their decision. If you disagree, raise your concern calmly and respectfully rather than repeatedly arguing, disrupting chat, or ignoring the instructions.",
+            "Do not take moderation into your own hands by threatening, harassing, or trying to punish another member. If something needs attention, report it and let the staff team handle it.",
+            "You can contact staff if you feel targeted, notice unsafe content, need help finding a channel, or simply do not understand a server rule. Give them enough information to help, but do not share unrelated private details.",
+            "If a problem is urgent or makes you feel unsafe, stop engaging with the person and reach out to staff. Keep any relevant context available, follow the guidance you receive, and let staff investigate rather than escalating the conflict yourself."
+        ]
     }
 };
 
 const dropdown = document.getElementById("dropdown");
 const trigger = document.getElementById("dropdownTrigger");
+const analyzeButton = document.getElementById("analyzeButton");
+const loading = document.getElementById("loading");
+const explanation = document.getElementById("explanation");
+
+let selectedRule = null;
+let analyzing = false;
+const lastDescriptionIndex = {};
 
 trigger.addEventListener("click", () => {
     const open = dropdown.classList.toggle("open");
@@ -300,7 +572,7 @@ trigger.addEventListener("click", () => {
 
 document.querySelectorAll(".dropdown-option").forEach(option => {
     option.addEventListener("click", () => {
-        const value = option.dataset.value;
+        selectedRule = option.dataset.value;
 
         document.getElementById("selectedText").textContent =
             option.textContent;
@@ -311,17 +583,45 @@ document.querySelectorAll(".dropdown-option").forEach(option => {
 
         option.classList.add("selected");
 
-        document.getElementById("ruleTitle").textContent =
-            rules[value].title;
-
-        document.getElementById("ruleDescription").textContent =
-            rules[value].description;
-
-        document.getElementById("explanation").style.display = "block";
-
         dropdown.classList.remove("open");
         trigger.setAttribute("aria-expanded", "false");
+
+        analyzeButton.disabled = false;
+        explanation.classList.remove("show");
+        document.getElementById("contactOwner").classList.remove("show");
     });
+});
+
+analyzeButton.addEventListener("click", () => {
+    if (!selectedRule || analyzing) return;
+
+    analyzing = true;
+    analyzeButton.disabled = true;
+    loading.style.display = "flex";
+    explanation.classList.remove("show");
+    document.getElementById("contactOwner").classList.remove("show");
+
+    const delay = Math.floor(Math.random() * 6001) + 3000;
+
+    setTimeout(() => {
+        const rule = rules[selectedRule];
+        let descriptionIndex;
+        do {
+            descriptionIndex = Math.floor(Math.random() * rule.descriptions.length);
+        } while (rule.descriptions.length > 1 && descriptionIndex === lastDescriptionIndex[selectedRule]);
+        lastDescriptionIndex[selectedRule] = descriptionIndex;
+        const randomDescription = rule.descriptions[descriptionIndex];
+
+        document.getElementById("ruleTitle").textContent = rule.title;
+        document.getElementById("ruleDescription").textContent = randomDescription;
+
+        loading.style.display = "none";
+        explanation.classList.add("show");
+        document.getElementById("contactOwner").classList.add("show");
+
+        analyzing = false;
+        analyzeButton.disabled = false;
+    }, delay);
 });
 
 document.addEventListener("click", event => {
