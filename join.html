@@ -3,42 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Redirecting...</title>
-<link rel="icon" href="/favicon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@600&display=swap">
-<script>
-  var url = "https://discord.gg/ajddwDNGSf";
-  if (new URLSearchParams(location.search).get("b") !== "true") location.replace(url);
-  else setTimeout(function () { location.replace(url); }, 1500);
-</script>
-<noscript>
-<meta http-equiv="refresh" content="0; url=https://discord.gg/ajddwDNGSf">
-<style>.spinner{display:none}.btn[hidden]{display:inline-block}</style>
-</noscript>
+<title>Unshaped</title>
+<link rel="icon" href="./favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&display=swap">
 <style>
 @font-face{font-family:"Whitney";font-weight:400;font-display:swap;src:local("Whitney Book"),url("/whitney-book.woff2") format("woff2")}
 @font-face{font-family:"Whitney";font-weight:500 600;font-display:swap;src:local("Whitney Semibold"),url("/whitney-semibold.woff2") format("woff2")}
 @font-face{font-family:"Whitney";font-weight:700 800;font-display:swap;src:local("Whitney Bold"),url("/whitney-bold.woff2") format("woff2")}
-
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:#313338;font:600 16px "Whitney","Nunito Sans",system-ui,sans-serif}
-img{width:88px;height:88px;border-radius:28%;object-fit:cover;box-shadow:0 8px 22px #0006}
-.spinner{width:32px;height:32px;box-sizing:border-box;border:4px solid #4e5058;border-top-color:#5865f2;border-radius:50%;animation:spin .8s linear infinite}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#313338;color:#dbdee1;font:17px/1.5 "Whitney","Nunito Sans",system-ui,sans-serif;overflow-x:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:980px;margin:0 auto;padding:16px 20px;font-weight:700}
+.top a{color:#f2f3f5;text-decoration:none}
+.hero{position:relative;min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.glow{position:absolute;width:420px;height:420px;max-width:90vw;border-radius:50%;background:#5865f2;filter:blur(110px);opacity:.14;animation:drift 9s ease-in-out infinite alternate;pointer-events:none}
+.hero>:not(.glow){position:relative;animation:rise .7s ease both}
+.hero .logo{width:120px;height:120px;border-radius:28%;object-fit:cover;animation:rise .7s ease both,float 4s ease-in-out .7s infinite}
+h1{font-size:clamp(3rem,11vw,6rem);line-height:1.05;margin:20px 0 8px;color:#fff;animation-delay:.1s!important}
+.hero p{max-width:30em;margin:0 0 28px;font-size:20px;animation-delay:.2s!important}
+.btn{display:inline-block;background:#5865f2;color:#fff;text-decoration:none;font-weight:700;padding:13px 30px;border-radius:10px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px #5865f266}
+.hero .btn{animation-delay:.3s!important;animation-fill-mode:backwards!important}
+.typing{display:flex;gap:5px;margin-top:40px}.typing b{width:9px;height:9px;border-radius:50%;background:#949ba4;animation:typing 1.4s infinite}
+.typing b:nth-child(2){animation-delay:.2s}.typing b:nth-child(3){animation-delay:.4s}
+main{max-width:980px;margin:0 auto;padding:0 20px 64px}
+.cat{font-size:28px;color:#fff;margin:56px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:#2b2d31;border-radius:14px;padding:18px;transition:transform .25s,background .25s}
+.card:hover{transform:translateY(-5px);background:#383a40}
+h4{margin:0 0 4px;color:#f2f3f5;font-size:17px}.card p{margin:0;font-size:15px}i{font-style:normal}
+.channel-icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;vertical-align:-3px}
+.end{text-align:center;background:#2b2d31;border-radius:20px;padding:48px 20px;margin-top:64px}.end h2{margin:0 0 20px;font-size:30px;color:#fff}
+.js .reveal{opacity:0;translate:0 28px;transition:opacity .6s,translate .6s,transform .25s,background .25s}
+.js .reveal.in{opacity:1;translate:0 0}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes drift{from{transform:translate(-90px,-40px)}to{transform:translate(90px,50px) scale(1.2)}}
+@keyframes typing{0%,60%,100%{transform:scale(.8);opacity:.35}30%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.top .btn{padding:6px 16px;font-size:14px;border-radius:8px}
+.top{animation:fade 1.2s ease both}
+.hero>h1,.hero>p,.hero>.btn{animation:fade 1.2s ease both}
+.hero>h1{animation-delay:.2s!important}.hero>p{animation-delay:.7s!important}.hero>.btn{animation-delay:1.2s!important}
+.js .reveal{transition:opacity 1.1s,translate .8s,transform .25s,background .25s}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.js .cat.reveal{transition:opacity 1.4s ease,translate 1.4s ease}
+.hero .logo{box-shadow:0 8px 22px #0006}
+.top{max-width:none;padding:16px 24px}
+.hero>.chips{position:absolute;inset:0;pointer-events:none}
+.chips span{position:absolute;background:#2b2d31;padding:10px 18px;border-radius:12px;font-weight:600;animation:float 6s ease-in-out infinite}
+@media (max-width:900px){.hero>.chips{display:none}}
+.wrap{width:120px;height:120px}
+.hero .wrap .logo{animation:float 4s ease-in-out infinite;transition:opacity .6s}
+.wrap.loading .logo{opacity:0}
+.wrap.loading::after{content:"";position:absolute;inset:40px;border:4px solid #4e5058;border-top-color:#5865f2;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.btn{display:inline-block;background:#5865f2;color:#fff;text-decoration:none;padding:10px 24px;border-radius:8px}
-.btn:hover{background:#4752c4}
-[hidden]{display:none}
-img{opacity:0;transform:translateY(32px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
-.slot{height:44px;display:flex;align-items:center;justify-content:center;transform:translateY(-56px);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.ready img{opacity:1;transform:none}.ready .slot{transform:none}
-@media (prefers-reduced-motion:reduce){img,.slot{transition:none}}
-.slot{display:grid;place-items:center}.slot>*{grid-area:1/1}
-.spinner{transition:opacity .4s,scale .4s}
-.done .spinner{opacity:0;scale:.4;pointer-events:none}
-.btn:not([hidden]){animation:grow .7s cubic-bezier(.2,.8,.2,1) both}
-@keyframes grow{from{opacity:0;scale:.2}}
-@media (prefers-reduced-motion:reduce){.spinner{transition:none}.btn{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.hero .wrap .logo,.chips span{animation:none!important}}
+.top{position:sticky;top:0;z-index:10;background:#313338e6;backdrop-filter:blur(8px)}
+.cat,.card{scroll-margin-top:72px}
 </style>
-<noscript><style>img{opacity:1;transform:none}.slot{transform:none}</style></noscript>
 <script>
   (function () {
     var link = document.querySelector('link[rel="icon"]'), img = new Image();
@@ -54,25 +77,68 @@ img{opacity:0;transform:translateY(32px);transition:opacity .8s,transform .8s cu
 </script>
 </head>
 <body>
-<img src="/favicon.png" onerror="this.onerror=null;this.src='./favicon.png'" alt="Unshaped logo">
-<div class="slot">
-<div class="spinner" role="status" aria-label="Loading"></div>
-<a class="btn" href="https://discord.gg/ajddwDNGSf" hidden>Join Server</a>
-</div>
-<script>
-  setTimeout(function () {
-    document.title = "? Redirecting...";
-    document.body.classList.add("done");
-    document.querySelector(".btn").hidden = false;
-  }, 3000);
-</script>
+<header class="top"><a href="./">Unshaped</a><a class="btn" href="./join.html">Join</a></header>
+<div class="hero">
+<div class="glow" aria-hidden="true"></div>
+<div class="chips" aria-hidden="true"><span style="left:7%;top:16%;animation-delay:-0s">📢 announcements</span><span style="left:15%;top:46%;animation-delay:-2s">😆 memes</span><span style="left:8%;top:76%;animation-delay:-4s">✏️ art</span><span style="right:9%;top:19%;animation-delay:-1s">👾 games</span><span style="right:16%;top:50%;animation-delay:-3s">✅ polls</span><span style="right:7%;top:77%;animation-delay:-5s">🥀 dad-jokes</span></div>
+<div class="wrap"><img class="logo" src="./favicon.png" alt="Unshaped logo"></div>
 <script>
   (function () {
-    var i = document.querySelector("img");
-    function ready() { setTimeout(function () { document.body.classList.add("ready"); }, 250); }
-    if (i.complete && i.naturalWidth) ready();
-    else { i.addEventListener("load", ready); setTimeout(ready, 2500); }
+    var w = document.querySelector(".wrap"), i = w.firstElementChild;
+    if (i.complete) return;
+    w.classList.add("loading");
+    i.onload = i.onerror = function () { w.classList.remove("loading"); };
   })();
+</script>
+<h1>Unshaped</h1>
+<p>A small Discord server. Few enough people that you’ll get to know the names.</p>
+<a class="btn" href="./join.html">Join Server</a>
+</div>
+<main>
+<section><h2 class="cat">Information & More</h2><div class="grid">
+<div class="card" id="rules"><h4>📒 <i>|</i> rules</h4><p>Read these first.</p></div>
+<div class="card" id="announcements"><h4>📢 <i>|</i> announcements</h4><p>Server news lands here.</p></div>
+<div class="card" id="staff-application"><h4>🛡️ <i>|</i> staff-application</h4><p>Want to help run things? Apply here.</p></div>
+<div class="card" id="feedback"><h4>💭 <i>|</i> feedback</h4><p>Tell us what to change or add.</p></div>
+</div></section>
+<section><h2 class="cat">Text Chat</h2><div class="grid">
+<div class="card" id="general"><h4>🗨️ <i>|</i> general</h4><p>The main conversation.</p></div>
+<div class="card" id="general-two"><h4>🗨️ <i>|</i> general-two</h4><p>A second room for when general is busy.</p></div>
+</div></section>
+<section><h2 class="cat">Entertainment & More</h2><div class="grid">
+<div class="card" id="memes"><h4>😆 <i>|</i> memes</h4><p>Post your best ones.</p></div>
+<div class="card" id="games"><h4>👾 <i>|</i> games</h4><p>Talk games and find people to play with.</p></div>
+<div class="card" id="cornball-competition"><h4>💀 <i>|</i> cornball-competition</h4><p>Who can be the biggest cornball?</p></div>
+<div class="card" id="dad-jokes"><h4>🥀 <i>|</i> dad-jokes</h4><p>The worse, the better.</p></div>
+<div class="card" id="roleplay-ai"><h4>🤖 <i>|</i> roleplay-ai</h4><p>Start a story with AI characters.</p></div>
+<div class="card" id="self-promotion"><h4>💎 <i>|</i> self-promotion</h4><p>Show off your own stuff.</p></div>
+<div class="card" id="other-media"><h4>📽️ <i>|</i> other-media</h4><p>Videos, music and everything else.</p></div>
+<div class="card" id="art"><h4>✏️ <i>|</i> art</h4><p>Share what you draw and make.</p></div>
+<div class="card" id="polls"><h4>✅ <i>|</i> polls</h4><p>Vote on the important questions.</p></div>
+</div></section>
+<section><h2 class="cat">Voice Chat</h2><div class="grid">
+<div class="card" id="voice-general"><h4>🔊 <i>|</i> general</h4><p>Voice channel.</p></div>
+<div class="card" id="voice-games"><h4>👾 <i>|</i> games</h4><p>Voice channel.</p></div>
+</div></section>
+<section class="end"><h2>Ready to jump in?</h2><a class="btn" href="./join.html">Join Server</a></section>
+</main>
+<script>
+  if ("IntersectionObserver" in window) {
+    document.documentElement.classList.add("js");
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -12% 0px" });
+    document.querySelectorAll(".cat, .card, .end").forEach(function (el, i) {
+      el.classList.add("reveal"); el.style.transitionDelay = (i % 4) * 70 + "ms";
+    });
+    var start = function () {
+      document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+    };
+    if (window.scrollY > 40) start();
+    else window.addEventListener("scroll", function go() {
+      if (window.scrollY > 40) { window.removeEventListener("scroll", go); start(); }
+    }, { passive: true });
+  }
 </script>
 </body>
 </html>
