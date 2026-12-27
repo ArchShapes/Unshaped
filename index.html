@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unshaped</title>
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;display:flex;min-height:100vh;background:#313338;color:#dbdee1;font:16px/1.45 Figtree,system-ui,sans-serif}
+nav{width:240px;flex:none;background:#2b2d31;padding:0 8px;display:flex;flex-direction:column;gap:2px}
+header,.bar{height:48px;display:flex;align-items:center;font-weight:700;color:#f2f3f5;border-bottom:1px solid #1f2023}
+header{padding:0 8px;margin-bottom:12px}.bar{padding:0 16px}
+nav a{color:#949ba4;text-decoration:none;padding:6px 8px;border-radius:4px;font-weight:500}
+nav a:hover{background:#35373c;color:#dbdee1}
+main{flex:1;min-width:0}.feed{padding:32px 16px;max-width:760px}
+.logo{width:68px;height:68px;border-radius:50%;object-fit:cover}
+h1{font-size:32px;margin:12px 0 4px;color:#f2f3f5}
+.btn{display:inline-block;background:#5865f2;color:#fff;text-decoration:none;font-weight:600;padding:10px 24px;border-radius:8px}
+.btn:hover{background:#4752c4}
+article{display:flex;gap:16px;margin-top:28px}
+article img{width:40px;height:40px;border-radius:50%;flex:none}
+h2{font-size:16px;margin:0;color:#f2f3f5}small{color:#949ba4;font-weight:500;margin-left:6px}article p{margin:2px 0}
+@media (max-width:640px){nav{display:none}}</style>
+</head>
+<body>
+<nav aria-label="Server">
+<header>Unshaped</header>
+<a href="#welcome"># welcome</a>
+<a href="#talk"># talk</a>
+<a href="#share"># share</a>
+<a href="#hang-out"># hang-out</a>
+</nav>
+<main>
+<div class="bar"># welcome</div>
+<div class="feed">
+<img class="logo" src="/icon.png" alt="Unshaped logo">
+<h1 id="welcome">Welcome to Unshaped</h1>
+<p>A small Discord server. Few enough people that you’ll get to know the names.</p>
+<a class="btn" href="/join">Join Server</a>
+<article id="talk"><img src="/icon.png" alt=""><div><h2>Unshaped <small># talk</small></h2><p>Bring whatever is on your mind, whether it’s finished or not.</p></div></article>
+<article id="share"><img src="/icon.png" alt=""><div><h2>Unshaped <small># share</small></h2><p>Post the thing you’re making, playing, reading or listening to.</p></div></article>
+<article id="hang-out"><img src="/icon.png" alt=""><div><h2>Unshaped <small># hang-out</small></h2><p>Drop in for a minute or stay all evening. Lurking is fine too.</p></div></article>
+</div>
+</main>
+</body>
+</html>
