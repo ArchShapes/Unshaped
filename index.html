@@ -15,7 +15,7 @@ body{margin:0;background:#313338;color:#dbdee1;font:17px/1.5 "Whitney","Nunito S
 .top{display:flex;justify-content:space-between;align-items:center;max-width:980px;margin:0 auto;padding:16px 20px;font-weight:700}
 .top a{color:#f2f3f5;text-decoration:none}
 .hero{position:relative;min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
-.glow{position:absolute;width:420px;height:420px;max-width:90vw;border-radius:50%;background:#5865f2;filter:blur(110px);opacity:.3;animation:drift 9s ease-in-out infinite alternate;pointer-events:none}
+.glow{position:absolute;width:420px;height:420px;max-width:90vw;border-radius:50%;background:#5865f2;filter:blur(110px);opacity:.14;animation:drift 9s ease-in-out infinite alternate;pointer-events:none}
 .hero>:not(.glow){position:relative;animation:rise .7s ease both}
 .hero .logo{width:120px;height:120px;border-radius:28%;object-fit:cover;animation:rise .7s ease both,float 4s ease-in-out .7s infinite}
 h1{font-size:clamp(3rem,11vw,6rem);line-height:1.05;margin:20px 0 8px;color:#fff;animation-delay:.1s!important}
@@ -48,7 +48,17 @@ h4{margin:0 0 4px;color:#f2f3f5;font-size:17px}.card p{margin:0;font-size:15px}i
 @keyframes fade{from{opacity:0;transform:translateY(12px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .js .cat.reveal{transition:opacity 1.4s ease,translate 1.4s ease}
-.hero .logo{box-shadow:0 18px 40px #0009}
+.hero .logo{box-shadow:0 8px 22px #0006}
+.top{max-width:none;padding:16px 24px}
+.hero>.chips{position:absolute;inset:0;pointer-events:none}
+.chips span{position:absolute;background:#2b2d31;padding:10px 18px;border-radius:12px;font-weight:600;animation:float 6s ease-in-out infinite}
+@media (max-width:900px){.hero>.chips{display:none}}
+.wrap{width:120px;height:120px}
+.hero .wrap .logo{animation:float 4s ease-in-out infinite;transition:opacity .6s}
+.wrap.loading .logo{opacity:0}
+.wrap.loading::after{content:"";position:absolute;inset:40px;border:4px solid #4e5058;border-top-color:#5865f2;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.hero .wrap .logo,.chips span{animation:none!important}}
 </style>
 <script>
   (function () {
@@ -68,7 +78,16 @@ h4{margin:0 0 4px;color:#f2f3f5;font-size:17px}.card p{margin:0;font-size:15px}i
 <header class="top"><a href="./">Unshaped</a><a class="btn" href="./join.html">Join</a></header>
 <div class="hero">
 <div class="glow" aria-hidden="true"></div>
-<img class="logo" src="./favicon.png" alt="Unshaped logo">
+<div class="chips" aria-hidden="true"><span style="left:7%;top:16%;animation-delay:-0s">📢 announcements</span><span style="left:15%;top:46%;animation-delay:-2s">😆 memes</span><span style="left:8%;top:76%;animation-delay:-4s">✏️ art</span><span style="right:9%;top:19%;animation-delay:-1s">👾 games</span><span style="right:16%;top:50%;animation-delay:-3s">✅ polls</span><span style="right:7%;top:77%;animation-delay:-5s">🥀 dad-jokes</span></div>
+<div class="wrap"><img class="logo" src="./favicon.png" alt="Unshaped logo"></div>
+<script>
+  (function () {
+    var w = document.querySelector(".wrap"), i = w.firstElementChild;
+    if (i.complete) return;
+    w.classList.add("loading");
+    i.onload = i.onerror = function () { w.classList.remove("loading"); };
+  })();
+</script>
 <h1>Unshaped</h1>
 <p>A small Discord server. Few enough people that you’ll get to know the names.</p>
 <a class="btn" href="./join.html">Join Server</a>
