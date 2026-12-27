@@ -14,7 +14,7 @@
 body{margin:0;background:#313338;color:#dbdee1;font:17px/1.5 "Whitney","Nunito Sans",system-ui,sans-serif;overflow-x:hidden}
 .top{display:flex;justify-content:space-between;align-items:center;max-width:980px;margin:0 auto;padding:16px 20px;font-weight:700}
 .top a{color:#f2f3f5;text-decoration:none}
-.hero{position:relative;min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.hero{position:relative;min-height:calc(100vh - 90px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
 .glow{position:absolute;width:420px;height:420px;max-width:90vw;border-radius:50%;background:#5865f2;filter:blur(110px);opacity:.14;animation:drift 9s ease-in-out infinite alternate;pointer-events:none}
 .hero>:not(.glow){position:relative;animation:rise .7s ease both}
 .hero .logo{width:120px;height:120px;border-radius:28%;object-fit:cover;animation:rise .7s ease both,float 4s ease-in-out .7s infinite}
@@ -66,6 +66,29 @@ h4{margin:0 0 4px;color:#f2f3f5;font-size:17px}.card p{margin:0;font-size:15px}i
 .hero .wrap.loading .logo{translate:0 32px}
 .glow{width:100%;height:100%;max-width:none;left:0;top:0;border-radius:0;filter:none;opacity:1;animation:none;background:radial-gradient(ellipse 45% 45% at 50% 45%,#5865f21f,transparent 100%)}
 @media (prefers-reduced-motion:reduce){.hero .wrap .logo{transition:none}}
+.chips span{animation:dance 5s ease-in-out infinite}
+.chips span:nth-child(even){animation-name:dance2;animation-duration:6.5s}
+.chips span:nth-child(3n){animation-duration:4.2s}
+@keyframes dance{0%,100%{transform:translate(0,0) rotate(-3deg)}25%{transform:translate(10px,-12px) rotate(3deg)}50%{transform:translate(-4px,-4px) rotate(-2deg)}75%{transform:translate(-10px,10px) rotate(4deg)}}
+@keyframes dance2{0%,100%{transform:translate(0,0) rotate(3deg)}33%{transform:translate(-12px,-8px) rotate(-4deg)}66%{transform:translate(9px,11px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.chips span{animation:none!important}}
+.wrap::after{content:"";position:absolute;inset:40px;border:4px solid #4e5058;border-top-color:#5865f2;border-radius:50%;opacity:0;scale:.3;animation:spin .8s linear infinite;transition:opacity .3s,scale .3s}
+.wrap.loading::after{opacity:1;scale:1}
+.hero .wrap .logo{transition:opacity .5s .3s,scale .8s .3s cubic-bezier(.3,1.5,.5,1),translate .8s .3s cubic-bezier(.3,1.5,.5,1)}
+.hero .wrap.loading .logo{opacity:0;scale:.2;translate:0 32px;transition:none}
+@media (prefers-reduced-motion:reduce){.hero .wrap .logo,.wrap::after{transition:none}}
+.wrap::after,.wrap.loading::after{content:none}
+.hero .wrap .logo{transition:opacity 1s,translate 1s cubic-bezier(.2,.8,.2,1)}
+.hero .wrap.loading .logo{opacity:0;scale:1;translate:0 90px;transition:none}
+@media (prefers-reduced-motion:reduce){.hero .wrap .logo{transition:none}}
+.hero h1,.hero p{text-shadow:0 4px 18px #0008}
+.chips{position:fixed;inset:0;z-index:-1;pointer-events:none}
+@media (max-width:900px){.chips{display:none}}
+.wall{width:100vw;margin:0 0 0 calc(50% - 50vw);border:0;border-top:2px dashed #ffffff26}
+.chips{position:absolute;inset:0 0 auto 0;height:100vh;overflow:hidden}
+.top{border-bottom:1px solid #ffffff33}
+*{box-shadow:none!important;text-shadow:none!important}
+.hero::before{content:"";position:absolute;left:50%;top:50%;width:min(820px,100%);height:100%;translate:-50% -50%;pointer-events:none;background:radial-gradient(closest-side,#313338d9 0%,#313338b3 55%,#31333800 100%)}
 </style>
 <script>
   (function () {
@@ -82,10 +105,10 @@ h4{margin:0 0 4px;color:#f2f3f5;font-size:17px}.card p{margin:0;font-size:15px}i
 </script>
 </head>
 <body>
+<div class="chips" aria-hidden="true"><span style="left:3%;top:12%">📒 rules</span><span style="left:19%;top:16%">📢 announcements</span><span style="left:35%;top:12%">🛡️ staff-application</span><span style="left:51%;top:16%">💭 feedback</span><span style="left:67%;top:12%">🗨️ general</span><span style="left:83%;top:16%">🗨️ general-two</span><span style="left:3%;top:26%">😆 memes</span><span style="left:19%;top:30%">👾 games</span><span style="left:35%;top:26%">💀 cornball-competition</span><span style="left:51%;top:30%">🥀 dad-jokes</span><span style="left:67%;top:26%">🤖 roleplay-ai</span><span style="left:83%;top:30%">💎 self-promotion</span><span style="left:3%;top:40%">📽️ other-media</span><span style="left:19%;top:44%">✏️ art</span><span style="left:35%;top:40%">✅ polls</span><span style="left:51%;top:44%">🔊 general</span><span style="left:67%;top:40%">🔊 👾 games</span></div>
 <header class="top"><a href="./">Unshaped</a><a class="btn" href="./join.html">Join</a></header>
 <div class="hero">
 <div class="glow" aria-hidden="true"></div>
-<div class="chips" aria-hidden="true"><span style="left:7%;top:16%;animation-delay:-0s">📢 announcements</span><span style="left:15%;top:46%;animation-delay:-2s">😆 memes</span><span style="left:8%;top:76%;animation-delay:-4s">✏️ art</span><span style="right:9%;top:19%;animation-delay:-1s">👾 games</span><span style="right:16%;top:50%;animation-delay:-3s">✅ polls</span><span style="right:7%;top:77%;animation-delay:-5s">🥀 dad-jokes</span></div>
 <div class="wrap"><img class="logo" src="./favicon.png" alt="Unshaped logo"></div>
 <script>
   (function () {
@@ -100,6 +123,7 @@ h4{margin:0 0 4px;color:#f2f3f5;font-size:17px}.card p{margin:0;font-size:15px}i
 <a class="btn" href="./join.html">Join Server</a>
 </div>
 <main>
+<hr class="wall">
 <section><h2 class="cat">Information & More</h2><div class="grid">
 <div class="card" id="rules"><h4>📒 <i>|</i> rules</h4><p>Read these first.</p></div>
 <div class="card" id="announcements"><h4>📢 <i>|</i> announcements</h4><p>Server news lands here.</p></div>
@@ -144,6 +168,98 @@ h4{margin:0 0 4px;color:#f2f3f5;font-size:17px}.card p{margin:0;font-size:15px}i
       if (window.scrollY > 40) { window.removeEventListener("scroll", go); start(); }
     }, { passive: true });
   }
+</script>
+<script>
+  (function () {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = document.querySelector(".chips"), bar = document.querySelector(".top"), wall = document.querySelector(".wall");
+    var R = 12; // corner radius of a tag
+    var lastY = window.scrollY, last = 0, W, H, top;
+    var tags = Array.prototype.map.call(box.children, function (el, i) {
+      var a = 0.7 + i * 1.9;
+      el.style.animation = "none";
+      return { el: el, vx: Math.cos(a) * 20, vy: Math.sin(a) * 20, r: 0, s: i % 2 ? 6 : -6 };
+    });
+    // hitbox: half width and half height of the tilted, rounded tag
+    function measure(t) {
+      t.w = t.el.offsetWidth; t.h = t.el.offsetHeight;
+      var c = Math.abs(Math.cos(t.r * Math.PI / 180)), s = Math.abs(Math.sin(t.r * Math.PI / 180));
+      t.hx = (t.w / 2 - R) * c + (t.h / 2 - R) * s + R;
+      t.hy = (t.w / 2 - R) * s + (t.h / 2 - R) * c + R;
+    }
+    var G = 22, E = 0.85; // gravity (px/s2) and how much speed survives a bounce
+    function rebound(speed, dir) {
+      var v = Math.abs(speed) * E;
+      return dir * v;
+    }
+    function walls(t) {
+      if (t.x < t.hx) { t.x = t.hx; t.vx = rebound(t.vx, 1); }
+      if (t.x > W - t.hx) { t.x = W - t.hx; t.vx = rebound(t.vx, -1); }
+      if (t.y < top + t.hy) { t.y = top + t.hy; t.vy = rebound(t.vy, 1); }
+      if (t.y > H - t.hy) {
+        t.y = H - t.hy;
+        // touching the line springs the tag back up to float again
+        if (t.vy > 0) {
+          t.vy = -(60 + Math.random() * 60);
+          t.s = (Math.random() - 0.5) * 30;
+        }
+      }
+    }
+    function collide(a, b) {
+      var dx = a.x - b.x, dy = a.y - b.y;
+      var ox = a.hx + b.hx - Math.abs(dx), oy = a.hy + b.hy - Math.abs(dy);
+      if (ox <= 0 || oy <= 0) return;
+      var k = ox < oy ? "x" : "y", dir = (k === "x" ? dx : dy) < 0 ? -1 : 1;
+      var push = Math.min(ox, oy) / 2 * dir;
+      a[k] += push; b[k] -= push;
+      // only bounce if they are still heading into each other
+      var v = "v" + k, rel = a[v] - b[v];
+      if (rel * dir < 0) {
+        var j = rel * (1 + E) / 2;
+        a[v] -= j; b[v] += j;
+      }
+    }
+    window.addEventListener("scroll", function () {
+      var d = window.scrollY - lastY; lastY = window.scrollY;
+      tags.forEach(function (t) {
+        t.vy = Math.max(-200, t.vy - Math.abs(d) * (0.4 + Math.random() * 0.4));
+        t.vx = Math.max(-200, Math.min(200, t.vx + (Math.random() - 0.5) * Math.min(Math.abs(d), 80)));
+        t.s += (Math.random() - 0.5) * Math.min(Math.abs(d), 60);
+      });
+    }, { passive: true });
+    function frame(now) {
+      var dt = Math.min((now - last) / 1000, 0.03); last = now;
+      // the floor is exactly the top edge of the dashed line
+      box.style.height = (wall.getBoundingClientRect().top + window.scrollY) + "px";
+      W = box.clientWidth; H = box.clientHeight; top = bar.offsetHeight;
+      if (tags[0].el.offsetWidth) {
+        tags.forEach(function (t) {
+          measure(t);
+          if (t.x === undefined) { t.x = t.el.offsetLeft + t.w / 2; t.y = t.el.offsetTop + t.h / 2; }
+          t.vy += G * dt;
+          if (Math.hypot(t.vx, t.vy) > 130) { t.vx *= Math.exp(-0.9 * dt); t.vy *= Math.exp(-0.9 * dt); }
+          t.vx += (Math.random() - 0.5) * 14 * dt;
+          t.x += t.vx * dt; t.y += t.vy * dt;
+          t.s = (t.s - t.r * 1.5 * dt) * Math.exp(-0.6 * dt);
+          t.r += t.s * dt;
+          measure(t);
+        });
+        // several passes, so separating one pair never leaves another overlapping
+        for (var n = 0; n < 10; n++) {
+          for (var i = 0; i < tags.length; i++)
+            for (var j = i + 1; j < tags.length; j++) collide(tags[i], tags[j]);
+          tags.forEach(walls);
+        }
+        tags.forEach(function (t) {
+          t.el.style.left = (t.x - t.w / 2) + "px";
+          t.el.style.top = (t.y - t.h / 2) + "px";
+          t.el.style.rotate = t.r + "deg";
+        });
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
 </script>
 </body>
 </html>
