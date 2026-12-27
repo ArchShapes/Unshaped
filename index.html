@@ -14,12 +14,12 @@ header{padding:0 8px;margin-bottom:12px}.bar{padding:0 16px}
 nav a{color:#949ba4;text-decoration:none;padding:6px 8px;border-radius:4px;font-weight:500}
 nav a:hover{background:#35373c;color:#dbdee1}
 main{flex:1;min-width:0}.feed{padding:32px 16px;max-width:760px}
-.logo{width:68px;height:68px;border-radius:50%;object-fit:cover}
+.logo{width:68px;height:68px;border-radius:28%;object-fit:cover}
 h1{font-size:32px;margin:12px 0 4px;color:#f2f3f5}
 .btn{display:inline-block;background:#5865f2;color:#fff;text-decoration:none;font-weight:600;padding:10px 24px;border-radius:8px}
 .btn:hover{background:#4752c4}
 article{display:flex;gap:16px;margin-top:28px}
-article img{width:40px;height:40px;border-radius:50%;flex:none}
+article img{width:40px;height:40px;border-radius:28%;flex:none}
 h2{font-size:16px;margin:0;color:#f2f3f5}small{color:#949ba4;font-weight:500;margin-left:6px}article p{margin:2px 0}
 @media (max-width:640px){nav{display:none}}
 nav{position:sticky;top:0;height:100vh;overflow-y:auto;padding-bottom:16px}
@@ -30,7 +30,7 @@ i{font-style:normal;color:inherit}
 h4{margin:0 0 2px;color:#f2f3f5;font-size:15px}.card p{margin:0;font-size:14px}
 .end{margin-top:40px;padding:24px;background:#2b2d31;border-radius:8px}.end h2{font-size:22px;margin:0 0 12px}
 @media (max-width:640px){nav{display:none}}
-.typing b{width:8px;height:8px;border-radius:50%;background:currentColor}
+.typing b{width:8px;height:8px;border-radius:28%;background:currentColor}
 
 
 
@@ -40,6 +40,19 @@ h4{margin:0 0 2px;color:#f2f3f5;font-size:15px}.card p{margin:0;font-size:14px}
 .channel-icon.gamepad{color:#8b79ee}
 .dots{text-align:left;margin-top:28px;color:#949ba4;font-size:18px;font-weight:700}
 </style>
+<script>
+  (function () {
+    var link = document.querySelector('link[rel="icon"]'), img = new Image();
+    img.onload = function () {
+      var c = document.createElement("canvas"); c.width = c.height = 64;
+      var x = c.getContext("2d");
+      x.beginPath(); x.roundRect(0, 0, 64, 64, 18); x.clip();
+      x.drawImage(img, 0, 0, 64, 64);
+      link.href = c.toDataURL("image/png");
+    };
+    img.src = link.href;
+  })();
+</script>
 </head>
 <body>
 <nav aria-label="Server">
@@ -98,10 +111,8 @@ h4{margin:0 0 2px;color:#f2f3f5;font-size:15px}.card p{margin:0;font-size:14px}
 <div class="card" id="voice-general"><h4>🔊 <i>|</i> general</h4><p>Voice channel.</p></div>
 <div class="card" id="voice-games"><h4>👾 <i>|</i> games</h4><p>Voice channel.</p></div>
 </div></section>
-<div class="dots">and more...</div>
 <section class="end"><h2>Ready to jump in?</h2><a class="btn" href="./join.html">Join Server</a></section>
 </div>
 </main>
 </body>
 </html>
-
