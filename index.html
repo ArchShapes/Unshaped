@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Unshaped</title>
 <link rel="icon" href="/icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&display=swap">
 <style>*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;display:flex;min-height:100vh;background:#313338;color:#dbdee1;font:16px/1.45 Figtree,system-ui,sans-serif}
+body{margin:0;display:flex;min-height:100vh;background:#313338;color:#dbdee1;font:16px/1.45 "Nunito Sans",system-ui,sans-serif}
 nav{width:240px;flex:none;background:#2b2d31;padding:0 8px;display:flex;flex-direction:column;gap:2px}
 header,.bar{height:48px;display:flex;align-items:center;font-weight:700;color:#f2f3f5;border-bottom:1px solid #1f2023}
 header{padding:0 8px;margin-bottom:12px}.bar{padding:0 16px}
@@ -21,15 +21,50 @@ h1{font-size:32px;margin:12px 0 4px;color:#f2f3f5}
 article{display:flex;gap:16px;margin-top:28px}
 article img{width:40px;height:40px;border-radius:50%;flex:none}
 h2{font-size:16px;margin:0;color:#f2f3f5}small{color:#949ba4;font-weight:500;margin-left:6px}article p{margin:2px 0}
-@media (max-width:640px){nav{display:none}}</style>
+@media (max-width:640px){nav{display:none}}
+nav{position:sticky;top:0;height:100vh;overflow-y:auto;padding-bottom:16px}
+nav header{flex:none}h3{font-size:13px;color:#949ba4;margin:14px 8px 4px;font-weight:600}
+i{font-style:normal;color:inherit}
+.cat{margin:36px 0 10px;font-size:18px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.card{background:#2b2d31;border-radius:8px;padding:12px 14px;scroll-margin-top:16px}.card:target{outline:2px solid #5865f2}
+h4{margin:0 0 2px;color:#f2f3f5;font-size:15px}.card p{margin:0;font-size:14px}
+.end{margin-top:40px;padding:24px;background:#2b2d31;border-radius:8px}.end h2{font-size:22px;margin:0 0 12px}
+@media (max-width:640px){nav{display:none}}
+.typing b{width:8px;height:8px;border-radius:50%;background:currentColor}
+
+
+
+
+
+.channel-icon{width:16px;height:16px;display:inline-block;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-right:5px;flex:none}
+.channel-icon.gamepad{color:#8b79ee}
+.dots{text-align:center;margin-top:28px;color:#949ba4;font-size:18px;font-weight:700}
+</style>
 </head>
 <body>
 <nav aria-label="Server">
 <header>Unshaped</header>
-<a href="#welcome"># welcome</a>
-<a href="#talk"># talk</a>
-<a href="#share"># share</a>
-<a href="#hang-out"># hang-out</a>
+<h3>Information & More</h3>
+<a href="#rules"># 📒 <i>|</i> rules</a>
+<a href="#announcements"># 📢 <i>|</i> announcements</a>
+<a href="#staff-application"># 🛡️ <i>|</i> staff-application</a>
+<a href="#feedback"># 💭 <i>|</i> feedback</a>
+<h3>Text Chat</h3>
+<a href="#general"># 🗨️ <i>|</i> general</a>
+<a href="#general-two"># 🗨️ <i>|</i> general-two</a>
+<h3>Entertainment & More</h3>
+<a href="#memes"># 😆 <i>|</i> memes</a>
+<a href="#games"># 👾 <i>|</i> games</a>
+<a href="#cornball-competition"># 💀 <i>|</i> cornball-competition</a>
+<a href="#dad-jokes"># 🥀 <i>|</i> dad-jokes</a>
+<a href="#roleplay-ai"># 🤖 <i>|</i> roleplay-ai</a>
+<a href="#self-promotion"># 💎 <i>|</i> self-promotion</a>
+<a href="#other-media"># 📽️ <i>|</i> other-media</a>
+<a href="#art"># ✏️ <i>|</i> art</a>
+<a href="#polls"># ✅ <i>|</i> polls</a>
+<h3>Voice Chat</h3>
+<a href="#voice-general"><svg class="channel-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a9 9 0 0 1 0 11"/></svg>🔊 <i>|</i> general</a>
+<a href="#voice-games"><svg class="channel-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a9 9 0 0 1 0 11"/></svg>👾 <i>|</i> games</a>
 </nav>
 <main>
 <div class="bar"># welcome</div>
@@ -37,12 +72,35 @@ h2{font-size:16px;margin:0;color:#f2f3f5}small{color:#949ba4;font-weight:500;mar
 <img class="logo" src="/icon.png" alt="Unshaped logo">
 <h1 id="welcome">Welcome to Unshaped</h1>
 <p>A small Discord server. Few enough people that you’ll get to know the names.</p>
-<a class="btn" href="/join">Join Server</a>
-<article id="talk"><img src="/icon.png" alt=""><div><h2>Unshaped <small># talk</small></h2><p>Bring whatever is on your mind, whether it’s finished or not.</p></div></article>
-<article id="share"><img src="/icon.png" alt=""><div><h2>Unshaped <small># share</small></h2><p>Post the thing you’re making, playing, reading or listening to.</p></div></article>
-<article id="hang-out"><img src="/icon.png" alt=""><div><h2>Unshaped <small># hang-out</small></h2><p>Drop in for a minute or stay all evening. Lurking is fine too.</p></div></article>
+<a class="btn" href="./join.html">Join Server</a>
+<section><h2 class="cat">Information & More</h2><div class="grid">
+<div class="card" id="rules"><h4>📒 <i>|</i> rules</h4><p>Read these first.</p></div>
+<div class="card" id="announcements"><h4>📢 <i>|</i> announcements</h4><p>Server news lands here.</p></div>
+<div class="card" id="staff-application"><h4>🛡️ <i>|</i> staff-application</h4><p>Want to help run things? Apply here.</p></div>
+<div class="card" id="feedback"><h4>💭 <i>|</i> feedback</h4><p>Tell us what to change or add.</p></div>
+</div></section>
+<section><h2 class="cat">Text Chat</h2><div class="grid">
+<div class="card" id="general"><h4>🗨️ <i>|</i> general</h4><p>The main conversation.</p></div>
+<div class="card" id="general-two"><h4>🗨️ <i>|</i> general-two</h4><p>A second room for when general is busy.</p></div>
+</div></section>
+<section><h2 class="cat">Entertainment & More</h2><div class="grid">
+<div class="card" id="memes"><h4>😆 <i>|</i> memes</h4><p>Post your best ones.</p></div>
+<div class="card" id="games"><h4>👾 <i>|</i> games</h4><p>Talk games and find people to play with.</p></div>
+<div class="card" id="cornball-competition"><h4>💀 <i>|</i> cornball-competition</h4><p>Who can be the biggest cornball?</p></div>
+<div class="card" id="dad-jokes"><h4>🥀 <i>|</i> dad-jokes</h4><p>The worse, the better.</p></div>
+<div class="card" id="roleplay-ai"><h4>🤖 <i>|</i> roleplay-ai</h4><p>Start a story with AI characters.</p></div>
+<div class="card" id="self-promotion"><h4>💎 <i>|</i> self-promotion</h4><p>Show off your own stuff.</p></div>
+<div class="card" id="other-media"><h4>📽️ <i>|</i> other-media</h4><p>Videos, music and everything else.</p></div>
+<div class="card" id="art"><h4>✏️ <i>|</i> art</h4><p>Share what you draw and make.</p></div>
+<div class="card" id="polls"><h4>✅ <i>|</i> polls</h4><p>Vote on the important questions.</p></div>
+</div></section>
+<section><h2 class="cat">Voice Chat</h2><div class="grid">
+<div class="card" id="voice-general"><h4>🔊 <i>|</i> general</h4><p>Voice channel.</p></div>
+<div class="card" id="voice-games"><h4>👾 <i>|</i> games</h4><p>Voice channel.</p></div>
+</div></section>
+<div class="dots">and more...</div>
+<section class="end"><h2>Ready to jump in?</h2><a class="btn" href="./join.html">Join Server</a></section>
 </div>
 </main>
 </body>
 </html>
-
